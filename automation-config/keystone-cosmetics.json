@@ -1,0 +1,24 @@
+{
+  "schedules": {
+    "monthlyReport": {
+      "enabled": true,
+      "cronTime": "0 9 1 * *",
+      "recipients": [
+        "fionn@terrieragency.com"
+      ]
+    },
+    "weeklyDataRefresh": {
+      "enabled": false,
+      "cronTime": "0 8 * * 1"
+    },
+    "dailyDataRefresh": {
+      "enabled": true,
+      "cronTime": "0 6 * * *"
+    },
+    "monthlySnapshot": {
+      "enabled": true,
+      "cronTime": "0 23 28-31 * *"
+    }
+  },
+  "clientSlug": "keystone-cosmetics"
+}

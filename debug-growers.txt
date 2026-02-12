@@ -1,0 +1,42 @@
+--- SHEETS ---
+"Activity Calendar" (ID: 1107824455)
+"Live Content & Engagement Tracker" (ID: 0)
+"Live Content Analysis" (ID: 1715968655)
+"Celery Confirmed List" (ID: 1924656816)
+"Confirmed List" (ID: 2079146465)
+"PR Box Delivery List" (ID: 1297034815)
+"Follow Up/ Feedback" (ID: 1388792527)
+"Influencer List" (ID: 192491256)
+"Queries" (ID: 180666057)
+"TikTok Data" (ID: 874349802)
+"Data" (ID: 2114314196)
+"Paid Request" (ID: 1656908703)
+"Voucher Usage" (ID: 1432869736)
+"Additional Data - Emails" (ID: 1375359407)
+"Additional Data - DMs" (ID: 1133600975)
+"Competitor & IG Tracker" (ID: 1782152668)
+"Dashboard Stats" (ID: 196859945)
+
+--- DATA for "Dashboard Stats" ---
+Row 1: []
+Row 2: ["Total Audience Reach","Total Views","Story Views","Post Views","","Competitor Audience Size ","Market Audience Size ","Percentage Competitor \nAudience Coverage +1","Percentage Competitor \nAudience Coverage +3","Percentage Market \nAudience Coverage +1","Percentage Market\nAudience Coverage +3"]
+Row 3: ["4,670,310","1,045,575","400,680","644,896"]
+Row 4: ["Total Engagements","Engagement Rate","Cost Per View","Cost Per Engagement","","133,549","7,261,561","782.92%","260.97%","14.40%","4.80%"]
+Row 5: ["46,265","7.17%","£0.01","£0.20"]
+Row 6: ["Data Reviewed","Total Contacted","Total Agreed"]
+Row 7: ["2350","3125","319"]
+Row 8: []
+Row 9: []
+Row 10: ["Agreed","","","","","EMV Views","EMV Engagement","Total EMV"]
+
+--- DATA for "Live Content & Engagement Tracker" ---
+Row 1: ["FRESH AND NAKED","","","","","","","","","","","","","","","","","","","","Average Percentage of Views"]
+Row 2: ["Account","Followers","Stories","Est. Stories Views (12.5%)","Post Live","Likes","Comments","Shares"," Engagements","Est. Post Views","Cost","Est. CPV","Est. CPE","Total Stories Reach","Total Post Reach","Est. EMV Views*","Est. EMV Engagement^","Total EMV"]
+Row 3: ["https://www.instagram.com/thesaltychilli/","41900","2","10475","","","","","0","0","£30.00","£0.00","#DIV/0!","83800","","£523.75","£0.00","£523.75","","","","","count - 30"]
+Row 4: ["https://www.instagram.com/nickichanlam","54136","2","13534","https://www.instagram.com/p/C7ypT-PKaE-/","79","31","12","122","4798","£30.00","£0.00","£0.25","108272","2670","£916.60","£48.80","£965.40","","","55.65%","","sum - 2090.22%"]
+Row 5: ["https://www.instagram.com/good_life_garden","","","0","","","","","0","0","£30.00","#DIV/0!","#DIV/0!","0","","£0.00","£0.00","£0.00"]
+Row 6: ["https://www.instagram.com/into.trends/","20805","","0","https://www.instagram.com/p/C8T8OBxt3OB/?igsh=MjkzemI3dDNsZXph&img_index=1","246","12","3","261","716","£30.00","£0.04","£0.11","0","596","£35.80","£104.40","£140.20","","","83.24%","","avg -","69.674"]
+Row 7: ["https://www.instagram.com/aliceandthemadhatters","20000","2","5000","https://www.instagram.com/p/C-4rMeZM0xK/","392","129","39","560","1375","£30.00","£0.00","£0.05","40000","872","£318.75","£224.00","£542.75","","","63.42%"]
+Row 8: ["","","","","https://www.instagram.com/p/DAJJQDaslDA/","426","292","107","825","5007","£30.00","£0.01","£0.04","31638","3989","£250.35","£330.00","£580.35","","","79.67%"]
+Row 9: ["","","","0","","","","","0","0","£30.00","#DIV/0!","#DIV/0!","0","","£0.00","£0.00","£0.00","","","","","","x * 69.674% = j"]
+Row 10: ["https://www.instagram.com/rochelleskitchenlondon","12136","1","1517","https://www.instagram.com/p/C7yVrumo5zk/","34","12","1","47","624","£30.00","£0.01","£0.64","12136","435","£107.05","£18.80","£125.85","","","69.67%","","","j / 69.674% = x"]

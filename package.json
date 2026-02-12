@@ -1,0 +1,46 @@
+{
+  "name": "influencer-marketing-dashboard",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -p 3063",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "scrape:profiles": "ts-node --project tsconfig.node.json scripts/scrape-profile-pics.ts",
+    "scrape:thumbnails": "ts-node --project tsconfig.node.json scripts/scrape-post-thumbnails.ts",
+    "scrape:posts": "ts-node --project tsconfig.node.json scripts/scrape-posts.ts"
+  },
+  "dependencies": {
+    "@types/node-cron": "^3.0.11",
+    "@types/nodemailer": "^7.0.3",
+    "axios": "^1.13.2",
+    "clsx": "^2.1.1",
+    "dotenv": "^17.2.3",
+    "framer-motion": "^12.23.25",
+    "googleapis": "^165.0.0",
+    "html2canvas": "^1.4.1",
+    "jspdf": "^3.0.3",
+    "lucide-react": "^0.555.0",
+    "next": "^16.0.7",
+    "node-cron": "^4.2.1",
+    "nodemailer": "^7.0.10",
+    "pptxgenjs": "^4.0.1",
+    "puppeteer": "^24.30.0",
+    "react": "^19.2.1",
+    "react-dom": "^19.2.1",
+    "recharts": "^3.5.1",
+    "tailwind-merge": "^3.4.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.0.1",
+    "tailwindcss": "^4",
+    "ts-node": "^10.9.2",
+    "typescript": "^5"
+  }
+}
