@@ -1739,26 +1739,26 @@ export const clients: Record<string, ClientConfig> = {
       earnedMediaValue: 'T', // Total EMV (Column U)
     },
     metricCells: {
-      impressions: "'DASHBOARD'!A3",              // Total Audience Reach
-      totalViews: "'DASHBOARD'!B3",               // Total Views
-      storyViews: "'DASHBOARD'!C3",               // Story Views
-      postViews: "'DASHBOARD'!D3",                // Post Views
-      totalEngagement: "'DASHBOARD'!A5",          // Total Engagements
-      engagementRate: "'DASHBOARD'!B5",           // Engagement Rate
-      costPerView: "'DASHBOARD'!C5",              // Cost Per View
-      costPerEngagement: "'DASHBOARD'!D5",        // Cost Per Engagement
-      dataReviewed: "'DASHBOARD'!A7",             // Data Reviewed
-      totalContacts: "'DASHBOARD'!B7",            // Total Contacted
-      totalAgreed: "'DASHBOARD'!C7",             // Total Agreed
-      earnedMediaValue: "'DASHBOARD'!H3",         // Total EMV
-      emvViews: "'DASHBOARD'!F3",                 // EMV Views
-      emvEngagement: "'DASHBOARD'!G3",           // EMV Engagement
-      competitorAudienceSize: "'DASHBOARD'!J4",   // Competitor Audience
-      marketAudienceSize: "'DASHBOARD'!K4",        // Market Audience
-      percentageCompetitorAudienceCoverage: "'DASHBOARD'!L4", // Percentage Competitor Audience Coverage +1
-      percentageCompetitorAudienceCoverage2: "'DASHBOARD'!M4", // Percentage Competitor Audience Coverage +3
-      percentageMarketAudienceCoverage: "'DASHBOARD'!N4",     // Percentage Market Audience Coverage +1
-      percentageMarketAudienceCoverage2: "'DASHBOARD'!O4",    // Percentage Market Audience Coverage +3
+      impressions: "'DASHBOARD'!A12",              // Total Audience Reach
+      totalViews: "'DASHBOARD'!B12",               // Total Views
+      storyViews: "'DASHBOARD'!C12",               // Story Views
+      postViews: "'DASHBOARD'!D12",                // Post Views
+      totalEngagement: "'DASHBOARD'!A14",          // Total Engagements
+      engagementRate: "'DASHBOARD'!B14",           // Engagement Rate
+      costPerView: "'DASHBOARD'!C14",              // Cost Per View
+      costPerEngagement: "'DASHBOARD'!D14",        // Cost Per Engagement
+      dataReviewed: "'DASHBOARD'!A16",             // Data Reviewed
+      totalContacts: "'DASHBOARD'!B16",            // Total Contacted
+      totalAgreed: "'DASHBOARD'!C16",             // Total Agreed
+      earnedMediaValue: "'DASHBOARD'!H12",         // Total EMV
+      emvViews: "'DASHBOARD'!F12",                 // EMV Views
+      emvEngagement: "'DASHBOARD'!G12",           // EMV Engagement
+      competitorAudienceSize: "'DASHBOARD'!J12",   // Competitor Audience
+      marketAudienceSize: "'DASHBOARD'!K12",        // Market Audience
+      percentageCompetitorAudienceCoverage: "'DASHBOARD'!L12", // Percentage Competitor Audience Coverage +1
+      percentageCompetitorAudienceCoverage2: "'DASHBOARD'!M12", // Percentage Competitor Audience Coverage +3
+      percentageMarketAudienceCoverage: "'DASHBOARD'!N12",     // Percentage Market Audience Coverage +1
+      percentageMarketAudienceCoverage2: "'DASHBOARD'!O12",    // Percentage Market Audience Coverage +3
       totalStories: "'2026: MWCO Live Tracker'!E44",  // Total Stories from totals row
     },
     hardcodedMetrics: {
@@ -1789,7 +1789,7 @@ export const clients: Record<string, ClientConfig> = {
     logo: '/hunter-barrel.jpg', // Placeholder
     themeColor: '#3730A3', // Indigo for IHG
     currency: 'AUD',
-  metricColumns: {
+    metricColumns: {
       impressions: 'Q',      // Total Stories Reach (Column Q)
       totalViews: 'M',       // Total Est. Post Views (Column N)
       storyViews: 'Q',       // Total Stories Reach (Column Q)
@@ -1800,32 +1800,33 @@ export const clients: Record<string, ClientConfig> = {
       earnedMediaValue: 'H', // Total EMV (Column U)
     },
     metricCells: {
-      impressions: "'DASHBOARD'!A12",              // Total Audience Reach
-      totalViews: "'DASHBOARD'!B12",               // Total Views
-      storyViews: "'DASHBOARD'!C12",               // Story Views
-      postViews: "'DASHBOARD'!D12",                // Post Views
-      totalEngagement: "'DASHBOARD'!A14",          // Total Engagements
-      engagementRate: "'DASHBOARD'!B14",           // Engagement Rate
-      costPerView: "'DASHBOARD'!C14",              // Cost Per View
-      costPerEngagement: "'DASHBOARD'!D14",        // Cost Per Engagement
-      dataReviewed: "'DASHBOARD'!A16",             // Data Reviewed
-      totalContacts: "'DASHBOARD'!B16",            // Total Contacted
-      totalAgreed: "'DASHBOARD'!C16",             // Total Agreed
-      earnedMediaValue: "'DASHBOARD'!H12",         // Total EMV
-      emvViews: "'DASHBOARD'!F12",                 // EMV Views
-      emvEngagement: "'DASHBOARD'!G12",           // EMV Engagement
-      competitorAudienceSize: "'DASHBOARD'!J12",   // Competitor Audience
-      marketAudienceSize: "'DASHBOARD'!K12",        // Market Audience
-      percentageCompetitorAudienceCoverage: "'DASHBOARD'!L12", // Percentage Competitor Audience Coverage +1
-      percentageCompetitorAudienceCoverage2: "'DASHBOARD'!M12", // Percentage Competitor Audience Coverage +3
-      percentageMarketAudienceCoverage: "'DASHBOARD'!N12",     // Percentage Market Audience Coverage +1
-      percentageMarketAudienceCoverage2: "'DASHBOARD'!O12",    // Percentage Market Audience Coverage +3
-      totalStories: "'NEW Live Content/Engagement Tracker'!E44",  // Total Stories from totals row
+      impressions: "'DASHBOARD'!A3",              // Total Audience Reach
+      totalViews: "'DASHBOARD'!B3",               // Total Views
+      storyViews: "'DASHBOARD'!C3",               // Story Views
+      postViews: "'DASHBOARD'!D3",                // Post Views
+      totalEngagement: "'DASHBOARD'!A5",          // Total Engagements
+      engagementRate: "'DASHBOARD'!B5",           // Engagement Rate
+      costPerView: "'DASHBOARD'!C5",              // Cost Per View
+      costPerEngagement: "'DASHBOARD'!D5",        // Cost Per Engagement
+      dataReviewed: "'DASHBOARD'!A7",             // Data Reviewed
+      totalContacts: "'DASHBOARD'!B7",            // Total Contacted
+      totalAgreed: "'DASHBOARD'!C7",             // Total Agreed
+      earnedMediaValue: "'DASHBOARD'!H3",         // Total EMV
+      emvViews: "'DASHBOARD'!F3",                 // EMV Views
+      emvEngagement: "'DASHBOARD'!G3",           // EMV Engagement
+      competitorAudienceSize: "'DASHBOARD'!J4",   // Competitor Audience
+      marketAudienceSize: "'DASHBOARD'!K4",        // Market Audience
+      percentageCompetitorAudienceCoverage: "'DASHBOARD'!L4", // Percentage Competitor Audience Coverage +1
+      percentageCompetitorAudienceCoverage2: "'DASHBOARD'!M4", // Percentage Competitor Audience Coverage +3
+      percentageMarketAudienceCoverage: "'DASHBOARD'!N4",     // Percentage Market Audience Coverage +1
+      percentageMarketAudienceCoverage2: "'DASHBOARD'!O4",    // Percentage Market Audience Coverage +3
+
+      totalStories: "'2026: H&B Live Tracker'!E44",  // Total Stories from totals row
     },
     hardcodedMetrics: {
       // totalStories calculated dynamically from influencer data
     },
-    influencerSheet: 'NEW Live Content/Engagement Tracker',
+    influencerSheet: '2026: H&B Live Tracker',
     influencerColumns: {
       account: 4,           // Column C (Account)
       followers: 5,         // Column D (Followers)
