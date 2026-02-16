@@ -1,0 +1,87 @@
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "linux-musl-openssl-3.0.x"]
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model PipelineRun {
+  id            String   @id @default(cuid())
+  githubRunId   Int      @unique
+  workflowName  String
+  status        String   // queued, in_progress, completed
+  conclusion    String?  // success, failure, cancelled, skipped
+  branch        String
+  commitSha     String
+  commitMessage String?
+  author        String?
+  avatarUrl     String?
+  htmlUrl       String?
+  prNumber      Int?
+  prTitle       String?
+  event         String?  // push, pull_request, schedule
+  startedAt     DateTime?
+  completedAt   DateTime?
+  duration      Int?     // seconds
+  stages        Stage[]
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model Stage {
+  id          String       @id @default(cuid())
+  githubJobId Int?         @unique
+  name        String
+  status      String
+  conclusion  String?
+  startedAt   DateTime?
+  completedAt DateTime?
+  duration    Int?
+  runId       String
+  run         PipelineRun  @relation(fields: [runId], references: [id], onDelete: Cascade)
+  steps       Step[]
+}
+
+model Step {
+  id         String  @id @default(cuid())
+  number     Int
+  name       String
+  status     String
+  conclusion String?
+  stageId    String
+  stage      Stage   @relation(fields: [stageId], references: [id], onDelete: Cascade)
+}
+
+model Metric {
+  id                  String   @id @default(cuid())
+  date                DateTime @default(now())
+  deploymentFrequency Float?
+  leadTime            Float?
+  mttr                Float?
+  changeFailureRate   Float?
+}
+
+model WebhookLog {
+  id        String   @id @default(cuid())
+  event     String
+  payload   String
+  processed Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+
+model ProjectConfig {
+  id                    String   @id @default("default")
+  githubOwner           String   @default("")
+  githubRepo            String   @default("")
+  githubToken           String   @default("")
+  webhookSecret         String   @default("")
+  discordWebhookUrl     String   @default("")
+  notifyFailures        Boolean  @default(true)
+  notifyDeployments     Boolean  @default(true)
+  notifySecurityAlerts  Boolean  @default(true)
+  updatedAt             DateTime @updatedAt
+  createdAt             DateTime @default(now())
+}
