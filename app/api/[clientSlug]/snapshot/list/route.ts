@@ -1,7 +1,7 @@
-import { NextRequest, NextResponse } from 'next/server';
-import { getClient } from '@/config/clients';
-import * as fs from 'fs';
-import * as path from 'path';
+import { NextRequest, NextResponse } from "next/server";
+import { getClient } from "@/config/clients";
+import * as fs from "fs";
+import * as path from "path";
 
 export async function GET(
   request: NextRequest,
@@ -12,10 +12,10 @@ export async function GET(
     const client = getClient(clientSlug);
 
     if (!client) {
-      return NextResponse.json({ error: 'Client not found' }, { status: 404 });
+      return NextResponse.json({ error: "Client not found" }, { status: 404 });
     }
 
-    const snapshotsDir = path.join(process.cwd(), 'snapshots', clientSlug);
+    const snapshotsDir = path.join(process.cwd(), "snapshots", clientSlug);
 
     // Check if snapshots directory exists
     if (!fs.existsSync(snapshotsDir)) {
@@ -25,10 +25,10 @@ export async function GET(
     // Read all snapshot files
     const files = fs.readdirSync(snapshotsDir);
     const snapshots = files
-      .filter((file) => file.endsWith('.json'))
+      .filter((file) => file.endsWith(".json"))
       .map((file) => {
-        const snapshotDate = file.replace('.json', '');
-        const [year, month] = snapshotDate.split('-');
+        const snapshotDate = file.replace(".json", "");
+        const [year, month] = snapshotDate.split("-");
         const filePath = path.join(snapshotsDir, file);
         const stats = fs.statSync(filePath);
 
@@ -37,9 +37,9 @@ export async function GET(
           year: parseInt(year),
           month: parseInt(month),
           createdAt: stats.mtime.toISOString(),
-          label: new Date(parseInt(year), parseInt(month) - 1).toLocaleDateString('en-US', {
-            month: 'long',
-            year: 'numeric',
+          label: new Date(parseInt(year), parseInt(month) - 1).toLocaleDateString("en-US", {
+            month: "long",
+            year: "numeric",
           }),
         };
       })
@@ -51,9 +51,9 @@ export async function GET(
 
     return NextResponse.json({ snapshots });
   } catch (error: any) {
-    console.error('Error listing snapshots:', error);
+    console.error("Error listing snapshots:", error);
     return NextResponse.json(
-      { error: 'Failed to list snapshots', details: error.message },
+      { error: "Failed to list snapshots", details: error.message },
       { status: 500 }
     );
   }

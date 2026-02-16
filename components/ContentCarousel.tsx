@@ -1,12 +1,11 @@
-'use client';
+"use client";
 
-import { useState, useMemo, useRef, useEffect } from 'react';
-import ContentModal from './ContentModal';
-
+import { useState, useMemo, useRef, useEffect } from "react";
+import ContentModal from "./ContentModal";
 
 interface ContentItem {
   url: string;
-  type: 'image' | 'video';
+  type: "image" | "video";
   filename: string;
   username: string;
   followers?: number;
@@ -20,7 +19,7 @@ interface ContentItem {
 interface ContentCarouselProps {
   items: ContentItem[];
   title: string;
-  aspectRatio?: 'square' | 'vertical';
+  aspectRatio?: "square" | "vertical";
   borderColor?: string;
   onItemClick?: (item: ContentItem, index: number) => void;
 }
@@ -28,13 +27,13 @@ interface ContentCarouselProps {
 export default function ContentCarousel({
   items,
   title,
-  aspectRatio = 'square',
-  borderColor = 'border-blue-200',
+  aspectRatio = "square",
+  borderColor = "border-blue-200",
   onItemClick,
 }: ContentCarouselProps) {
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [selectedInfluencer, setSelectedInfluencer] = useState<string>('all');
-  const [contentTypeFilter, setContentTypeFilter] = useState<'all' | 'image' | 'video'>('all');
+  const [selectedInfluencer, setSelectedInfluencer] = useState<string>("all");
+  const [contentTypeFilter, setContentTypeFilter] = useState<"all" | "image" | "video">("all");
   const [modalOpen, setModalOpen] = useState(false);
   const [modalStartIndex, setModalStartIndex] = useState(0);
   const [isPrinting, setIsPrinting] = useState(false);
@@ -48,36 +47,36 @@ export default function ContentCarousel({
     const handleBeforePrint = () => setIsPrinting(true);
     const handleAfterPrint = () => setIsPrinting(false);
 
-    window.addEventListener('beforeprint', handleBeforePrint);
-    window.addEventListener('afterprint', handleAfterPrint);
+    window.addEventListener("beforeprint", handleBeforePrint);
+    window.addEventListener("afterprint", handleAfterPrint);
 
     // Also detect print media query
-    const printMediaQuery = window.matchMedia('print');
+    const printMediaQuery = window.matchMedia("print");
     const handlePrintChange = (e: MediaQueryListEvent) => {
       setIsPrinting(e.matches);
     };
-    printMediaQuery.addEventListener('change', handlePrintChange as any);
+    printMediaQuery.addEventListener("change", handlePrintChange as any);
 
     return () => {
-      window.removeEventListener('beforeprint', handleBeforePrint);
-      window.removeEventListener('afterprint', handleAfterPrint);
-      printMediaQuery.removeEventListener('change', handlePrintChange as any);
+      window.removeEventListener("beforeprint", handleBeforePrint);
+      window.removeEventListener("afterprint", handleAfterPrint);
+      printMediaQuery.removeEventListener("change", handlePrintChange as any);
     };
   }, []);
 
   // Get unique influencers
   const influencers = useMemo(() => {
-    const unique = Array.from(new Set(items.map(item => item.username))).sort();
+    const unique = Array.from(new Set(items.map((item) => item.username))).sort();
     return unique;
   }, [items]);
 
   // Filter items
   const filteredItems = useMemo(() => {
-    return items.filter(item => {
-      if (selectedInfluencer !== 'all' && item.username !== selectedInfluencer) {
+    return items.filter((item) => {
+      if (selectedInfluencer !== "all" && item.username !== selectedInfluencer) {
         return false;
       }
-      if (contentTypeFilter !== 'all' && item.type !== contentTypeFilter) {
+      if (contentTypeFilter !== "all" && item.type !== contentTypeFilter) {
         return false;
       }
       return true;
@@ -109,7 +108,9 @@ export default function ContentCarousel({
   useEffect(() => {
     const timer = setTimeout(() => {
       // Find all video elements in the first 8 items and force them to load a frame
-      const videos = document.querySelectorAll('.grid.grid-cols-2 video, .grid-cols-2.md\\:grid-cols-4 video');
+      const videos = document.querySelectorAll(
+        ".grid.grid-cols-2 video, .grid-cols-2.md\\:grid-cols-4 video"
+      );
       videos.forEach((video, index) => {
         if (index < 8 && video instanceof HTMLVideoElement) {
           video.load();
@@ -127,7 +128,7 @@ export default function ContentCarousel({
     setCurrentIndex(0);
   };
 
-  const handleContentTypeChange = (value: 'all' | 'image' | 'video') => {
+  const handleContentTypeChange = (value: "all" | "image" | "video") => {
     setContentTypeFilter(value);
     setCurrentIndex(0);
   };
@@ -172,8 +173,18 @@ export default function ContentCarousel({
                 disabled={currentIndex === 0}
                 className="w-10 h-10 rounded-full bg-amber-100 hover:bg-amber-200 disabled:bg-gray-100 disabled:cursor-not-allowed flex items-center justify-center transition-colors"
               >
-                <svg className="w-5 h-5 text-amber-900" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+                <svg
+                  className="w-5 h-5 text-amber-900"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M15 19l-7-7 7-7"
+                  />
                 </svg>
               </button>
               <button
@@ -181,8 +192,18 @@ export default function ContentCarousel({
                 disabled={currentIndex + itemsPerPage >= filteredItems.length}
                 className="w-10 h-10 rounded-full bg-amber-100 hover:bg-amber-200 disabled:bg-gray-100 disabled:cursor-not-allowed flex items-center justify-center transition-colors"
               >
-                <svg className="w-5 h-5 text-amber-900" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                <svg
+                  className="w-5 h-5 text-amber-900"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M9 5l7 7-7 7"
+                  />
                 </svg>
               </button>
             </div>
@@ -202,7 +223,7 @@ export default function ContentCarousel({
               <option value="all">All ({items.length})</option>
               {influencers.map((username) => (
                 <option key={username} value={username}>
-                  @{username} ({items.filter(i => i.username === username).length})
+                  @{username} ({items.filter((i) => i.username === username).length})
                 </option>
               ))}
             </select>
@@ -213,31 +234,31 @@ export default function ContentCarousel({
             <label className="text-sm font-medium text-amber-700">Type:</label>
             <div className="flex gap-1 bg-amber-50 rounded-lg p-1">
               <button
-                onClick={() => handleContentTypeChange('all')}
+                onClick={() => handleContentTypeChange("all")}
                 className={`px-3 py-1 rounded text-sm font-medium transition-colors ${
-                  contentTypeFilter === 'all'
-                    ? 'bg-amber-500 text-white'
-                    : 'text-amber-700 hover:bg-amber-100'
+                  contentTypeFilter === "all"
+                    ? "bg-amber-500 text-white"
+                    : "text-amber-700 hover:bg-amber-100"
                 }`}
               >
                 All
               </button>
               <button
-                onClick={() => handleContentTypeChange('image')}
+                onClick={() => handleContentTypeChange("image")}
                 className={`px-3 py-1 rounded text-sm font-medium transition-colors ${
-                  contentTypeFilter === 'image'
-                    ? 'bg-amber-500 text-white'
-                    : 'text-amber-700 hover:bg-amber-100'
+                  contentTypeFilter === "image"
+                    ? "bg-amber-500 text-white"
+                    : "text-amber-700 hover:bg-amber-100"
                 }`}
               >
                 Images
               </button>
               <button
-                onClick={() => handleContentTypeChange('video')}
+                onClick={() => handleContentTypeChange("video")}
                 className={`px-3 py-1 rounded text-sm font-medium transition-colors ${
-                  contentTypeFilter === 'video'
-                    ? 'bg-amber-500 text-white'
-                    : 'text-amber-700 hover:bg-amber-100'
+                  contentTypeFilter === "video"
+                    ? "bg-amber-500 text-white"
+                    : "text-amber-700 hover:bg-amber-100"
                 }`}
               >
                 Videos
@@ -259,109 +280,121 @@ export default function ContentCarousel({
             const isVisible = index >= currentIndex && index < currentIndex + itemsPerPage;
 
             return (
-            <div
-              key={item.filename + index}
-              className={`relative group ${!isVisible && shouldAlwaysRender ? 'hidden-for-screen' : ''}`}
-              style={{
-                display: shouldAlwaysRender || isVisible ? 'block' : 'none'
-              }}
-            >
               <div
-                onClick={() => handleItemClick(item, index - currentIndex)}
+                key={item.filename + index}
+                className={`relative group ${!isVisible && shouldAlwaysRender ? "hidden-for-screen" : ""}`}
                 style={{
-                  width: '100%',
-                  paddingBottom: aspectRatio === 'vertical' ? '177.78%' : '100%',
-                  position: 'relative',
-                  border: '2px solid #fed7aa',
-                  borderRadius: '8px',
-                  overflow: 'hidden',
-                  cursor: 'pointer',
-                  backgroundColor: '#f3f4f6'
+                  display: shouldAlwaysRender || isVisible ? "block" : "none",
                 }}
               >
-                {item.type === 'image' ? (
-                  <img
-                    src={item.url}
-                    alt={item.username}
-                    style={{
-                      position: 'absolute',
-                      top: 0,
-                      left: 0,
-                      width: '100%',
-                      height: '100%',
-                      objectFit: 'cover',
-                      display: 'block'
-                    }}
-                    onLoad={(e) => console.log('Image loaded:', item.url)}
-                    onError={(e) => {
-                      console.error('Image failed:', item.url);
-                      const img = e.currentTarget;
-                      img.style.display = 'none';
-                      if (img.parentElement) {
-                        const errorDiv = document.createElement('div');
-                        errorDiv.style.cssText = 'position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: #ef4444; display: flex; align-items: center; justify-content: center; color: white; padding: 20px; text-align: center; font-size: 12px;';
-                        errorDiv.textContent = 'Image failed to load';
-                        img.parentElement.appendChild(errorDiv);
-                      }
-                    }}
-                  />
-                ) : (
-                  <>
-                    <video
+                <div
+                  onClick={() => handleItemClick(item, index - currentIndex)}
+                  style={{
+                    width: "100%",
+                    paddingBottom: aspectRatio === "vertical" ? "177.78%" : "100%",
+                    position: "relative",
+                    border: "2px solid #fed7aa",
+                    borderRadius: "8px",
+                    overflow: "hidden",
+                    cursor: "pointer",
+                    backgroundColor: "#f3f4f6",
+                  }}
+                >
+                  {item.type === "image" ? (
+                    <img
                       src={item.url}
-                      muted
-                      playsInline
-                      preload={(index >= currentIndex && index < currentIndex + itemsPerPage) || index < 8 ? "auto" : "none"}
+                      alt={item.username}
                       style={{
-                        position: 'absolute',
+                        position: "absolute",
                         top: 0,
                         left: 0,
-                        width: '100%',
-                        height: '100%',
-                        objectFit: 'cover'
+                        width: "100%",
+                        height: "100%",
+                        objectFit: "cover",
+                        display: "block",
                       }}
-                      onLoadedData={(e) => {
-                        const video = e.currentTarget;
-                        if (video.readyState >= 2) {
-                          video.currentTime = 0.1;
-                        }
-                      }}
-                      onCanPlay={(e) => {
-                        const video = e.currentTarget;
-                        if (video.currentTime === 0) {
-                          video.currentTime = 0.1;
+                      onLoad={(e) => console.log("Image loaded:", item.url)}
+                      onError={(e) => {
+                        console.error("Image failed:", item.url);
+                        const img = e.currentTarget;
+                        img.style.display = "none";
+                        if (img.parentElement) {
+                          const errorDiv = document.createElement("div");
+                          errorDiv.style.cssText =
+                            "position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: #ef4444; display: flex; align-items: center; justify-content: center; color: white; padding: 20px; text-align: center; font-size: 12px;";
+                          errorDiv.textContent = "Image failed to load";
+                          img.parentElement.appendChild(errorDiv);
                         }
                       }}
                     />
-                    <div style={{
-                      position: 'absolute',
-                      top: '50%',
-                      left: '50%',
-                      transform: 'translate(-50%, -50%)',
-                      color: 'white',
-                      fontSize: '48px',
-                      textShadow: '0 2px 4px rgba(0,0,0,0.5)',
-                      pointerEvents: 'none',
-                      zIndex: 1
-                    }}>▶</div>
-                  </>
-                )}
-              </div>
-              <div className="mt-2">
-                <p className="text-sm font-medium text-gray-900">@{item.username}</p>
-                <div className="flex items-center justify-between">
-                  {item.followers && (
-                    <p className="text-xs text-gray-500">{item.followers.toLocaleString()} followers</p>
-                  )}
-                  {(item.storyViews || item.postViews) && (
-                    <p className="text-xs text-amber-600 font-medium">
-                      {(item.storyViews || item.postViews || 0).toLocaleString()} views
-                    </p>
+                  ) : (
+                    <>
+                      <video
+                        src={item.url}
+                        muted
+                        playsInline
+                        preload={
+                          (index >= currentIndex && index < currentIndex + itemsPerPage) ||
+                          index < 8
+                            ? "auto"
+                            : "none"
+                        }
+                        style={{
+                          position: "absolute",
+                          top: 0,
+                          left: 0,
+                          width: "100%",
+                          height: "100%",
+                          objectFit: "cover",
+                        }}
+                        onLoadedData={(e) => {
+                          const video = e.currentTarget;
+                          if (video.readyState >= 2) {
+                            video.currentTime = 0.1;
+                          }
+                        }}
+                        onCanPlay={(e) => {
+                          const video = e.currentTarget;
+                          if (video.currentTime === 0) {
+                            video.currentTime = 0.1;
+                          }
+                        }}
+                      />
+                      <div
+                        style={{
+                          position: "absolute",
+                          top: "50%",
+                          left: "50%",
+                          transform: "translate(-50%, -50%)",
+                          color: "white",
+                          fontSize: "48px",
+                          textShadow: "0 2px 4px rgba(0,0,0,0.5)",
+                          pointerEvents: "none",
+                          zIndex: 1,
+                        }}
+                      >
+                        ▶
+                      </div>
+                    </>
                   )}
                 </div>
+                <div className="mt-2">
+                  <p className="text-sm font-medium text-gray-900">@{item.username}</p>
+                  <div className="flex items-center justify-between">
+                    {item.followers && (
+                      <p className="text-xs text-gray-500">
+                        {item.followers.toLocaleString()} followers
+                      </p>
+                    )}
+                    {(item.storyViews || item.postViews) && (
+                      <p className="text-xs text-amber-600 font-medium">
+                        {(item.storyViews || item.postViews || 0).toLocaleString()} views
+                      </p>
+                    )}
+                  </div>
+                </div>
               </div>
-            </div>
-          );
+            );
           })}
         </div>
 
@@ -395,7 +428,9 @@ export default function ContentCarousel({
               key={pageIndex}
               onClick={() => setCurrentIndex(pageIndex * itemsPerPage)}
               className={`w-2 h-2 rounded-full transition-colors ${
-                pageIndex === currentPage - 1 ? 'bg-amber-600 w-8' : 'bg-amber-200 hover:bg-amber-300'
+                pageIndex === currentPage - 1
+                  ? "bg-amber-600 w-8"
+                  : "bg-amber-200 hover:bg-amber-300"
               }`}
             />
           ))}

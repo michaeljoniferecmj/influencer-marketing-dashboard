@@ -1,10 +1,10 @@
-import { NextRequest, NextResponse } from 'next/server';
-import { getClient } from '@/config/clients';
-import * as fs from 'fs';
-import * as path from 'path';
-import { defaultAutomationConfig } from '@/config/automation';
+import { NextRequest, NextResponse } from "next/server";
+import { getClient } from "@/config/clients";
+import * as fs from "fs";
+import * as path from "path";
+import { defaultAutomationConfig } from "@/config/automation";
 
-const AUTOMATION_CONFIG_DIR = path.join(process.cwd(), 'automation-config');
+const AUTOMATION_CONFIG_DIR = path.join(process.cwd(), "automation-config");
 
 // Ensure automation config directory exists
 if (!fs.existsSync(AUTOMATION_CONFIG_DIR)) {
@@ -20,7 +20,7 @@ export async function GET(
     const client = getClient(clientSlug);
 
     if (!client) {
-      return NextResponse.json({ error: 'Client not found' }, { status: 404 });
+      return NextResponse.json({ error: "Client not found" }, { status: 404 });
     }
 
     const configPath = path.join(AUTOMATION_CONFIG_DIR, `${clientSlug}.json`);
@@ -33,15 +33,12 @@ export async function GET(
       });
     }
 
-    const config = JSON.parse(fs.readFileSync(configPath, 'utf-8'));
+    const config = JSON.parse(fs.readFileSync(configPath, "utf-8"));
 
     return NextResponse.json(config);
   } catch (error) {
-    console.error('Error reading automation config:', error);
-    return NextResponse.json(
-      { error: 'Failed to read automation config' },
-      { status: 500 }
-    );
+    console.error("Error reading automation config:", error);
+    return NextResponse.json({ error: "Failed to read automation config" }, { status: 500 });
   }
 }
 
@@ -54,7 +51,7 @@ export async function PUT(
     const client = getClient(clientSlug);
 
     if (!client) {
-      return NextResponse.json({ error: 'Client not found' }, { status: 404 });
+      return NextResponse.json({ error: "Client not found" }, { status: 404 });
     }
 
     const config = await request.json();
@@ -63,21 +60,18 @@ export async function PUT(
     const configPath = path.join(AUTOMATION_CONFIG_DIR, `${clientSlug}.json`);
 
     // Save config
-    fs.writeFileSync(configPath, JSON.stringify(config, null, 2), 'utf-8');
+    fs.writeFileSync(configPath, JSON.stringify(config, null, 2), "utf-8");
 
     // Reload scheduler (in production, this would be handled by the scheduler service)
     console.log(`Automation config updated for ${clientSlug}`);
 
     return NextResponse.json({
       success: true,
-      message: 'Automation config updated successfully',
+      message: "Automation config updated successfully",
       config,
     });
   } catch (error) {
-    console.error('Error updating automation config:', error);
-    return NextResponse.json(
-      { error: 'Failed to update automation config' },
-      { status: 500 }
-    );
+    console.error("Error updating automation config:", error);
+    return NextResponse.json({ error: "Failed to update automation config" }, { status: 500 });
   }
 }

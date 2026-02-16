@@ -1,6 +1,6 @@
-import { NextRequest, NextResponse } from 'next/server';
-import * as fs from 'fs';
-import * as path from 'path';
+import { NextRequest, NextResponse } from "next/server";
+import * as fs from "fs";
+import * as path from "path";
 
 export async function GET(
   request: NextRequest,
@@ -10,13 +10,13 @@ export async function GET(
     const { clientSlug } = await params;
 
     // Read posts.json from public directory
-    const postsPath = path.join(process.cwd(), 'public', 'post-thumbnails', 'posts.json');
+    const postsPath = path.join(process.cwd(), "public", "post-thumbnails", "posts.json");
 
     if (!fs.existsSync(postsPath)) {
       return NextResponse.json({ posts: [] });
     }
 
-    const postsData = fs.readFileSync(postsPath, 'utf-8');
+    const postsData = fs.readFileSync(postsPath, "utf-8");
     const posts = JSON.parse(postsData);
 
     // Sort by timestamp (newest first)
@@ -24,9 +24,9 @@ export async function GET(
 
     return NextResponse.json({ posts });
   } catch (error: any) {
-    console.error('Error fetching posts:', error);
+    console.error("Error fetching posts:", error);
     return NextResponse.json(
-      { error: 'Failed to fetch posts', details: error.message },
+      { error: "Failed to fetch posts", details: error.message },
       { status: 500 }
     );
   }

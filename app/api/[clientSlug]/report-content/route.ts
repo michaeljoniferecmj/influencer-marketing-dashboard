@@ -1,8 +1,8 @@
-import { NextRequest, NextResponse } from 'next/server';
-import { getClient } from '@/config/clients';
-import { GoogleDriveService } from '@/services/google-drive';
-import { GoogleSheetsService } from '@/services/google-sheets';
-import { cache } from '@/lib/cache';
+import { NextRequest, NextResponse } from "next/server";
+import { getClient } from "@/config/clients";
+import { GoogleDriveService } from "@/services/google-drive";
+import { GoogleSheetsService } from "@/services/google-sheets";
+import { cache } from "@/lib/cache";
 
 /**
  * Get all content (stories and posts) for all influencers in a campaign
@@ -26,7 +26,7 @@ export async function GET(
     const client = getClient(clientSlug);
 
     if (!client) {
-      return NextResponse.json({ error: 'Client not found' }, { status: 404 });
+      return NextResponse.json({ error: "Client not found" }, { status: 404 });
     }
 
     console.log(`⏳ Fetching fresh content for ${clientSlug}...`);
@@ -83,11 +83,11 @@ export async function GET(
 
     // Deduplicate based on filename or URL
     const allStories = Array.from(
-      new Map(allStoriesWithDuplicates.map(item => [item.filename || item.url, item])).values()
+      new Map(allStoriesWithDuplicates.map((item) => [item.filename || item.url, item])).values()
     );
 
     const allPosts = Array.from(
-      new Map(allPostsWithDuplicates.map(item => [item.filename || item.url, item])).values()
+      new Map(allPostsWithDuplicates.map((item) => [item.filename || item.url, item])).values()
     );
 
     const responseData = {
@@ -101,13 +101,15 @@ export async function GET(
     // Store in cache for 5 minutes
     cache.set(cacheKey, responseData, 300);
 
-    console.log(`✅ Content cached for ${clientSlug} (${allStories.length} stories, ${allPosts.length} posts)`);
+    console.log(
+      `✅ Content cached for ${clientSlug} (${allStories.length} stories, ${allPosts.length} posts)`
+    );
 
     return NextResponse.json(responseData);
   } catch (error: any) {
-    console.error('Error fetching report content:', error);
+    console.error("Error fetching report content:", error);
     return NextResponse.json(
-      { error: 'Failed to fetch report content', details: error.message },
+      { error: "Failed to fetch report content", details: error.message },
       { status: 500 }
     );
   }

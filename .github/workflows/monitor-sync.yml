@@ -1,0 +1,37 @@
+name: Monitor Sync
+
+on:
+  workflow_run:
+    workflows: ["CI Pipeline", "PR Quality Check"]
+    types: [completed]
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  sync:
+    name: Sync to Pipeline Monitor
+    runs-on: ubuntu-latest
+    if: ${{ secrets.MONITOR_WEBHOOK_URL != '' }}
+    steps:
+      - name: Send Workflow Data
+        env:
+          MONITOR_WEBHOOK_URL: ${{ secrets.MONITOR_WEBHOOK_URL }}
+        run: |
+          curl -s -X POST "$MONITOR_WEBHOOK_URL" \
+            -H "Content-Type: application/json" \
+            -d "{
+              \"event\": \"workflow_run\",
+              \"workflow\": \"${{ github.event.workflow_run.name }}\",
+              \"status\": \"${{ github.event.workflow_run.conclusion }}\",
+              \"run_id\": ${{ github.event.workflow_run.id }},
+              \"run_number\": ${{ github.event.workflow_run.run_number }},
+              \"head_branch\": \"${{ github.event.workflow_run.head_branch }}\",
+              \"head_sha\": \"${{ github.event.workflow_run.head_sha }}\",
+              \"actor\": \"${{ github.event.workflow_run.actor.login }}\",
+              \"repository\": \"${{ github.repository }}\",
+              \"html_url\": \"${{ github.event.workflow_run.html_url }}\",
+              \"created_at\": \"${{ github.event.workflow_run.created_at }}\",
+              \"updated_at\": \"${{ github.event.workflow_run.updated_at }}\"
+            }" || echo "Failed to notify monitor, but continuing..."

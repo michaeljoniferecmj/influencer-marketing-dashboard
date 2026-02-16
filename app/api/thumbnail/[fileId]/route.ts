@@ -1,5 +1,5 @@
-import { NextRequest, NextResponse } from 'next/server';
-import { GoogleDriveService } from '@/services/google-drive';
+import { NextRequest, NextResponse } from "next/server";
+import { GoogleDriveService } from "@/services/google-drive";
 
 export async function GET(
   request: NextRequest,
@@ -10,24 +10,24 @@ export async function GET(
     const driveService = new GoogleDriveService();
 
     // Get file metadata to check if it's a video
-    const file = await driveService['drive'].files.get({
+    const file = await driveService["drive"].files.get({
       fileId: fileId,
-      fields: 'mimeType',
+      fields: "mimeType",
     });
 
-    const mimeType = file.data.mimeType || '';
+    const mimeType = file.data.mimeType || "";
 
     // If it's an image, just proxy it directly
-    if (mimeType.startsWith('image/')) {
-      const response = await driveService['drive'].files.get(
-        { fileId: fileId, alt: 'media' },
-        { responseType: 'stream' }
+    if (mimeType.startsWith("image/")) {
+      const response = await driveService["drive"].files.get(
+        { fileId: fileId, alt: "media" },
+        { responseType: "stream" }
       );
 
       return new Response(response.data as any, {
         headers: {
-          'Content-Type': mimeType,
-          'Cache-Control': 'public, max-age=31536000, immutable',
+          "Content-Type": mimeType,
+          "Cache-Control": "public, max-age=31536000, immutable",
         },
       });
     }
@@ -44,12 +44,12 @@ export async function GET(
 
     return new Response(svg, {
       headers: {
-        'Content-Type': 'image/svg+xml',
-        'Cache-Control': 'public, max-age=31536000, immutable',
+        "Content-Type": "image/svg+xml",
+        "Cache-Control": "public, max-age=31536000, immutable",
       },
     });
   } catch (error: any) {
-    console.error('Error generating thumbnail:', error);
+    console.error("Error generating thumbnail:", error);
 
     // Return a simple error placeholder
     const errorSvg = `
@@ -61,7 +61,7 @@ export async function GET(
 
     return new Response(errorSvg, {
       headers: {
-        'Content-Type': 'image/svg+xml',
+        "Content-Type": "image/svg+xml",
       },
     });
   }

@@ -1,8 +1,8 @@
-import { NextRequest, NextResponse } from 'next/server';
-import { getAllClients } from '@/config/clients';
-import { GoogleSheetsService } from '@/services/google-sheets';
-import * as fs from 'fs';
-import * as path from 'path';
+import { NextRequest, NextResponse } from "next/server";
+import { getAllClients } from "@/config/clients";
+import { GoogleSheetsService } from "@/services/google-sheets";
+import * as fs from "fs";
+import * as path from "path";
 
 /**
  * Cron endpoint to automatically save monthly snapshots for all clients
@@ -28,7 +28,7 @@ export async function GET(request: NextRequest) {
     // Get current date for snapshot
     const now = new Date();
     const year = now.getFullYear();
-    const month = String(now.getMonth() + 1).padStart(2, '0');
+    const month = String(now.getMonth() + 1).padStart(2, "0");
     const snapshotDate = `${year}-${month}`;
 
     for (const client of clients) {
@@ -46,7 +46,7 @@ export async function GET(request: NextRequest) {
         };
 
         // Save snapshot to file
-        const snapshotsDir = path.join(process.cwd(), 'snapshots', client.slug);
+        const snapshotsDir = path.join(process.cwd(), "snapshots", client.slug);
         if (!fs.existsSync(snapshotsDir)) {
           fs.mkdirSync(snapshotsDir, { recursive: true });
         }
@@ -60,14 +60,14 @@ export async function GET(request: NextRequest) {
             client: client.slug,
             success: true,
             snapshotDate,
-            message: 'Snapshot created',
+            message: "Snapshot created",
           });
         } else {
           results.push({
             client: client.slug,
             success: true,
             snapshotDate,
-            message: 'Snapshot already exists',
+            message: "Snapshot already exists",
           });
         }
       } catch (error: any) {
@@ -86,9 +86,9 @@ export async function GET(request: NextRequest) {
       results,
     });
   } catch (error: any) {
-    console.error('Error in monthly snapshot cron:', error);
+    console.error("Error in monthly snapshot cron:", error);
     return NextResponse.json(
-      { error: 'Failed to create monthly snapshots', details: error.message },
+      { error: "Failed to create monthly snapshots", details: error.message },
       { status: 500 }
     );
   }

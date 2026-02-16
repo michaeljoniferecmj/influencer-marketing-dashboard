@@ -1,7 +1,9 @@
 # Google Sheets API Optimization Summary
 
 ## Problem
+
 The dashboard was hitting **Google Sheets API quota limits** with the error:
+
 ```
 Error: Quota exceeded for quota metric 'Read requests' and limit 'Read requests per minute per user'
 ```
@@ -15,6 +17,7 @@ Error: Quota exceeded for quota metric 'Read requests' and limit 'Read requests 
 ## Solutions Implemented
 
 ### 1. Batch API Fetching
+
 **File**: `services/google-sheets.ts`
 
 - **Before**: 18+ individual `values.get()` calls using `Promise.all()`
@@ -22,6 +25,7 @@ Error: Quota exceeded for quota metric 'Read requests' and limit 'Read requests 
 - **Impact**: Reduced from **18+ API calls** to **1 API call** for metrics
 
 **New Method Added**:
+
 ```typescript
 batchFetchCellValues(sheetId: string, cellRefs: (string | undefined)[]): Promise<number[]>
 ```
@@ -31,6 +35,7 @@ This uses Google Sheets API's `spreadsheets.values.batchGet()` endpoint to fetch
 ---
 
 ### 2. Caching Layer
+
 **File**: `lib/cache.ts` (new file)
 
 Implemented an in-memory cache with TTL (Time To Live):
@@ -40,11 +45,13 @@ Implemented an in-memory cache with TTL (Time To Live):
 - **Thread-safe**: Singleton pattern
 
 **Cached Routes**:
+
 1. `/api/[clientSlug]/data` - Dashboard metrics and influencers
 2. `/api/[clientSlug]/report-content` - Report content (stories/posts)
 3. `/api/[clientSlug]/generate-report` - PDF generation data
 
 **Benefits**:
+
 - First load: Hits Google Sheets API
 - Subsequent loads within 5min: Instant response from cache
 - No API calls wasted on repeated requests
@@ -52,6 +59,7 @@ Implemented an in-memory cache with TTL (Time To Live):
 ---
 
 ### 3. Cache Management API
+
 **File**: `app/api/cache/clear/route.ts` (new file)
 
 Created endpoint to manually clear cache when needed:
@@ -69,10 +77,12 @@ DELETE http://localhost:3063/api/cache/clear
 ## API Call Reduction
 
 ### Before Optimization:
+
 - **Per Dashboard Load**: 18+ API calls for metrics + 2 for influencers = **20+ calls**
 - **With 3 page refreshes**: 60+ calls = **QUOTA EXCEEDED**
 
 ### After Optimization:
+
 - **First Load**: 1 batch call for metrics + 2 for influencers = **3 calls**
 - **Subsequent loads (within 5min)**: **0 calls** (served from cache)
 - **With 20 page refreshes in 5min**: 3 calls total = **95% reduction**
@@ -82,10 +92,12 @@ DELETE http://localhost:3063/api/cache/clear
 ## Files Modified
 
 ### New Files:
+
 1. `lib/cache.ts` - Caching utility
 2. `app/api/cache/clear/route.ts` - Cache management endpoint
 
 ### Modified Files:
+
 1. `services/google-sheets.ts`
    - Added `batchFetchCellValues()` method
    - Updated `getMetrics()` to use batch fetching
@@ -107,6 +119,7 @@ DELETE http://localhost:3063/api/cache/clear
 ## Testing
 
 ### Wait for Quota Reset:
+
 Google's rate limit resets after 60 seconds. Wait 1 minute, then:
 
 1. **Refresh the dashboard**: http://localhost:3063/keystone-cosmetics
@@ -115,6 +128,7 @@ Google's rate limit resets after 60 seconds. Wait 1 minute, then:
    - Second load: `✅ Cache hit for keystone-cosmetics`
 
 ### Clear Cache When Needed:
+
 ```bash
 curl -X DELETE http://localhost:3063/api/cache/clear?client=keystone-cosmetics
 ```

@@ -10,7 +10,8 @@ const nunito = Nunito({
 
 export const metadata: Metadata = {
   title: "Influencer Marketing Dashboard",
-  description: "Track and analyze influencer marketing campaigns with real-time metrics, engagement data, and automated reporting.",
+  description:
+    "Track and analyze influencer marketing campaigns with real-time metrics, engagement data, and automated reporting.",
 };
 
 export default function RootLayout({
@@ -20,9 +21,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${nunito.variable} antialiased`}>
-        {children}
-      </body>
+      <body className={`${nunito.variable} antialiased`}>{children}</body>
     </html>
   );
 }

@@ -1,6 +1,6 @@
-'use client';
+"use client";
 
-import Image from 'next/image';
+import Image from "next/image";
 
 interface InfluencerCircleProps {
   username: string;
@@ -8,11 +8,7 @@ interface InfluencerCircleProps {
   onClick?: () => void;
 }
 
-export default function InfluencerCircle({
-  username,
-  profilePic,
-  onClick,
-}: InfluencerCircleProps) {
+export default function InfluencerCircle({ username, profilePic, onClick }: InfluencerCircleProps) {
   const instagramUrl = `https://www.instagram.com/${username}`;
   const defaultPic = `/profile-pics/${username}.jpg`;
 
@@ -20,7 +16,7 @@ export default function InfluencerCircle({
     if (onClick) {
       onClick();
     } else {
-      window.open(instagramUrl, '_blank');
+      window.open(instagramUrl, "_blank");
     }
   };
 
@@ -38,7 +34,7 @@ export default function InfluencerCircle({
           className="object-cover w-full h-full"
           onError={(e) => {
             // Fallback to blue circle if image fails to load
-            (e.target as HTMLImageElement).style.display = 'none';
+            (e.target as HTMLImageElement).style.display = "none";
           }}
         />
       </div>

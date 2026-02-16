@@ -1,4 +1,4 @@
-import nodemailer from 'nodemailer';
+import nodemailer from "nodemailer";
 
 export interface EmailConfig {
   host: string;
@@ -16,18 +16,18 @@ export class EmailService {
   constructor() {
     // Get email config from environment variables
     const emailConfig: EmailConfig = {
-      host: process.env.SMTP_HOST || 'smtp.gmail.com',
-      port: parseInt(process.env.SMTP_PORT || '587'),
-      secure: process.env.SMTP_SECURE === 'true',
+      host: process.env.SMTP_HOST || "smtp.gmail.com",
+      port: parseInt(process.env.SMTP_PORT || "587"),
+      secure: process.env.SMTP_SECURE === "true",
       auth: {
-        user: process.env.SMTP_USER || '',
-        pass: process.env.SMTP_PASS || '',
+        user: process.env.SMTP_USER || "",
+        pass: process.env.SMTP_PASS || "",
       },
     };
 
     if (!emailConfig.auth.user || !emailConfig.auth.pass) {
-      console.warn('Email credentials not configured. Email functionality will be disabled.');
-      console.warn('Set SMTP_HOST, SMTP_PORT, SMTP_USER, and SMTP_PASS environment variables.');
+      console.warn("Email credentials not configured. Email functionality will be disabled.");
+      console.warn("Set SMTP_HOST, SMTP_PORT, SMTP_USER, and SMTP_PASS environment variables.");
     }
 
     this.transporter = nodemailer.createTransport(emailConfig);
@@ -40,13 +40,13 @@ export class EmailService {
     reportDate: string
   ): Promise<void> {
     if (!process.env.SMTP_USER || !process.env.SMTP_PASS) {
-      console.log('Email not configured. Skipping email send.');
+      console.log("Email not configured. Skipping email send.");
       return;
     }
 
     const mailOptions = {
       from: `"Influencer Dashboard" <${process.env.SMTP_USER}>`,
-      to: recipients.join(', '),
+      to: recipients.join(", "),
       subject: `${clientName} - Monthly Influencer Report (${reportDate})`,
       html: `
         <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
@@ -80,16 +80,16 @@ export class EmailService {
         {
           filename: `${clientName} - ${reportDate} - Report.pdf`,
           content: pdfBuffer,
-          contentType: 'application/pdf',
+          contentType: "application/pdf",
         },
       ],
     };
 
     try {
       const info = await this.transporter.sendMail(mailOptions);
-      console.log('Email sent successfully:', info.messageId);
+      console.log("Email sent successfully:", info.messageId);
     } catch (error) {
-      console.error('Error sending email:', error);
+      console.error("Error sending email:", error);
       throw error;
     }
   }
@@ -104,13 +104,13 @@ export class EmailService {
     }
   ): Promise<void> {
     if (!process.env.SMTP_USER || !process.env.SMTP_PASS) {
-      console.log('Email not configured. Skipping email send.');
+      console.log("Email not configured. Skipping email send.");
       return;
     }
 
     const mailOptions = {
       from: `"Influencer Dashboard" <${process.env.SMTP_USER}>`,
-      to: recipients.join(', '),
+      to: recipients.join(", "),
       subject: `${clientName} - Data Refresh Complete`,
       html: `
         <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
@@ -126,16 +126,20 @@ export class EmailService {
             </ul>
           </div>
 
-          ${changes.significantChanges.length > 0 ? `
+          ${
+            changes.significantChanges.length > 0
+              ? `
           <div style="background: #fef3c7; padding: 15px; border-radius: 8px; margin: 20px 0;">
             <h3 style="margin-top: 0; color: #92400e;">Significant Changes</h3>
             <ul style="margin: 10px 0;">
-              ${changes.significantChanges.map(change => `<li>${change}</li>`).join('')}
+              ${changes.significantChanges.map((change) => `<li>${change}</li>`).join("")}
             </ul>
           </div>
-          ` : ''}
+          `
+              : ""
+          }
 
-          <p>View the updated dashboard at: <a href="${process.env.NEXT_PUBLIC_BASE_URL || 'http://localhost:3000'}" style="color: #2563eb;">Dashboard Link</a></p>
+          <p>View the updated dashboard at: <a href="${process.env.NEXT_PUBLIC_BASE_URL || "http://localhost:3000"}" style="color: #2563eb;">Dashboard Link</a></p>
 
           <p>Best regards,<br>
           <strong>Influencer Dashboard Team</strong></p>
@@ -145,9 +149,9 @@ export class EmailService {
 
     try {
       const info = await this.transporter.sendMail(mailOptions);
-      console.log('Notification email sent successfully:', info.messageId);
+      console.log("Notification email sent successfully:", info.messageId);
     } catch (error) {
-      console.error('Error sending notification email:', error);
+      console.error("Error sending notification email:", error);
       throw error;
     }
   }
@@ -155,10 +159,10 @@ export class EmailService {
   async testConnection(): Promise<boolean> {
     try {
       await this.transporter.verify();
-      console.log('Email server connection successful');
+      console.log("Email server connection successful");
       return true;
     } catch (error) {
-      console.error('Email server connection failed:', error);
+      console.error("Email server connection failed:", error);
       return false;
     }
   }

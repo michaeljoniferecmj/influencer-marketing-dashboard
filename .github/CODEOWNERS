@@ -1,0 +1,16 @@
+# Code Owners
+# These owners will be requested for review when someone opens a PR
+
+# Default owner for everything
+* @shuakipie87
+
+# Configuration files
+/config/ @shuakipie87
+/.github/ @shuakipie87
+
+# Services and API
+/services/ @shuakipie87
+/app/api/ @shuakipie87
+
+# Critical scripts
+/scripts/ @shuakipie87

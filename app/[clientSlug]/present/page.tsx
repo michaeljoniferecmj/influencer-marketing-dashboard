@@ -1,11 +1,16 @@
-'use client';
+"use client";
 
-import { useState, useEffect, useCallback, use } from 'react';
-import { useRouter } from 'next/navigation';
-import { getClient } from '@/config/clients';
-import { getBenchmarkComparison, formatBenchmarkValue } from '@/config/benchmarks';
-import { DashboardMetrics, Influencer } from '@/types/client';
-import { keystoneSlideConfig, getNestedValue, formatValue, DataOverlay } from '@/config/slide-templates';
+import { useState, useEffect, useCallback, use } from "react";
+import { useRouter } from "next/navigation";
+import { getClient } from "@/config/clients";
+import { getBenchmarkComparison, formatBenchmarkValue } from "@/config/benchmarks";
+import { DashboardMetrics, Influencer } from "@/types/client";
+import {
+  keystoneSlideConfig,
+  getNestedValue,
+  formatValue,
+  DataOverlay,
+} from "@/config/slide-templates";
 
 interface PageProps {
   params: Promise<{ clientSlug: string }>;
@@ -31,13 +36,15 @@ export default function PresentationPage({ params }: PageProps) {
     const fetchData = async () => {
       try {
         const response = await fetch(`/api/${clientSlug}/data`);
-        if (!response.ok) throw new Error('Failed to fetch');
+        if (!response.ok) throw new Error("Failed to fetch");
         const data = await response.json();
         setMetrics(data.metrics);
-        const hiddenUsers = ['jamesgmin', 'inked_keifer93', 'michaeljosephhardwick'];
-        setInfluencers(data.influencers.filter((inf: Influencer) => !hiddenUsers.includes(inf.username)));
+        const hiddenUsers = ["jamesgmin", "inked_keifer93", "michaeljosephhardwick"];
+        setInfluencers(
+          data.influencers.filter((inf: Influencer) => !hiddenUsers.includes(inf.username))
+        );
       } catch (error) {
-        console.error('Error fetching data:', error);
+        console.error("Error fetching data:", error);
       } finally {
         setLoading(false);
       }
@@ -48,36 +55,36 @@ export default function PresentationPage({ params }: PageProps) {
   // Keyboard navigation
   const handleKeyDown = useCallback((e: KeyboardEvent) => {
     switch (e.key) {
-      case 'ArrowRight':
-      case ' ':
+      case "ArrowRight":
+      case " ":
         e.preventDefault();
         setCurrentSlide((prev) => Math.min(prev + 1, totalSlides - 1));
         break;
-      case 'ArrowLeft':
+      case "ArrowLeft":
         e.preventDefault();
         setCurrentSlide((prev) => Math.max(prev - 1, 0));
         break;
-      case 'f':
-      case 'F':
+      case "f":
+      case "F":
         toggleFullscreen();
         break;
-      case 'Escape':
+      case "Escape":
         if (document.fullscreenElement) {
           document.exitFullscreen();
         }
         break;
-      case 'Home':
+      case "Home":
         setCurrentSlide(0);
         break;
-      case 'End':
+      case "End":
         setCurrentSlide(totalSlides - 1);
         break;
     }
   }, []);
 
   useEffect(() => {
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
   }, [handleKeyDown]);
 
   // Auto-advance
@@ -104,8 +111,8 @@ export default function PresentationPage({ params }: PageProps) {
     const handleFullscreenChange = () => {
       setIsFullscreen(!!document.fullscreenElement);
     };
-    document.addEventListener('fullscreenchange', handleFullscreenChange);
-    return () => document.removeEventListener('fullscreenchange', handleFullscreenChange);
+    document.addEventListener("fullscreenchange", handleFullscreenChange);
+    return () => document.removeEventListener("fullscreenchange", handleFullscreenChange);
   }, []);
 
   if (!client) {
@@ -128,25 +135,33 @@ export default function PresentationPage({ params }: PageProps) {
   }
 
   // Derived data
-  const topByEngagement = [...influencers].sort((a, b) => b.totalEngagements - a.totalEngagements).slice(0, 5);
+  const topByEngagement = [...influencers]
+    .sort((a, b) => b.totalEngagements - a.totalEngagements)
+    .slice(0, 5);
   const topByReach = [...influencers].sort((a, b) => b.postViews - a.postViews).slice(0, 5);
   const totalFollowers = influencers.reduce((sum, inf) => sum + inf.followers, 0);
 
   // Benchmark comparisons
-  const engagementComparison = getBenchmarkComparison('engagementRate', metrics.engagementRate);
-  const cpvComparison = getBenchmarkComparison('costPerView', metrics.costPerView);
-  const cpeComparison = getBenchmarkComparison('costPerEngagement', metrics.costPerEngagement);
+  const engagementComparison = getBenchmarkComparison("engagementRate", metrics.engagementRate);
+  const cpvComparison = getBenchmarkComparison("costPerView", metrics.costPerView);
+  const cpeComparison = getBenchmarkComparison("costPerEngagement", metrics.costPerEngagement);
 
   // Data context for overlays
   const totalStories = influencers.reduce((sum, inf) => sum + inf.stories, 0);
-  const postsLive = influencers.filter(inf => inf.postLive).length;
-  const totalStoriesReach = influencers.reduce((sum, inf) => sum + (inf.followers * inf.stories), 0);
+  const postsLive = influencers.filter((inf) => inf.postLive).length;
+  const totalStoriesReach = influencers.reduce((sum, inf) => sum + inf.followers * inf.stories, 0);
 
   // Placeholder calculations for outreach metrics (these would come from Google Sheets ideally)
   const paidOnly = Math.round(metrics.totalAgreed * 0.33); // Placeholder calculation
   const declined = metrics.totalContacts - metrics.totalAgreed - paidOnly;
-  const responseRate = metrics.totalContacts > 0 ? `${Math.round((metrics.totalAgreed / metrics.totalContacts) * 100)}%` : '0%';
-  const pickUpRate = metrics.totalContacts > 0 ? `${Math.round((metrics.totalAgreed / metrics.totalContacts) * 100 * 0.2)}%` : '0%';
+  const responseRate =
+    metrics.totalContacts > 0
+      ? `${Math.round((metrics.totalAgreed / metrics.totalContacts) * 100)}%`
+      : "0%";
+  const pickUpRate =
+    metrics.totalContacts > 0
+      ? `${Math.round((metrics.totalAgreed / metrics.totalContacts) * 100 * 0.2)}%`
+      : "0%";
 
   const dataContext = {
     metrics,
@@ -161,7 +176,9 @@ export default function PresentationPage({ params }: PageProps) {
     declined,
     responseRate,
     pickUpRate,
-    currentDate: new Date().toLocaleDateString('en-GB', { month: 'long', year: 'numeric' }).toUpperCase()
+    currentDate: new Date()
+      .toLocaleDateString("en-GB", { month: "long", year: "numeric" })
+      .toUpperCase(),
   };
 
   // Helper function to render data overlay
@@ -170,7 +187,7 @@ export default function PresentationPage({ params }: PageProps) {
     const formattedValue = formatValue(value, overlay.format);
 
     const style: React.CSSProperties = {
-      position: 'absolute',
+      position: "absolute",
       ...overlay.position,
       fontSize: overlay.style?.fontSize,
       fontWeight: overlay.style?.fontWeight,
@@ -179,11 +196,7 @@ export default function PresentationPage({ params }: PageProps) {
     };
 
     return (
-      <div
-        key={index}
-        style={style}
-        className={overlay.style?.className || ''}
-      >
+      <div key={index} style={style} className={overlay.style?.className || ""}>
         {formattedValue}
       </div>
     );
@@ -199,7 +212,7 @@ export default function PresentationPage({ params }: PageProps) {
         <div
           className="w-full h-full bg-cover bg-center bg-no-repeat"
           style={{
-            backgroundImage: `url('${imageSrc}')`
+            backgroundImage: `url('${imageSrc}')`,
           }}
         >
           {/* Data overlays */}
@@ -213,11 +226,15 @@ export default function PresentationPage({ params }: PageProps) {
   const oldSlides = [
     // Slide 1: Title
     <div key="title" className="flex flex-col items-center justify-center h-full text-center px-8">
-      <img src={client.logo || '/keystone-logo.png'} alt={client.name} className="h-32 w-auto mb-8" />
+      <img
+        src={client.logo || "/keystone-logo.png"}
+        alt={client.name}
+        className="h-32 w-auto mb-8"
+      />
       <h1 className="text-6xl font-bold text-white mb-4">{client.name}</h1>
       <p className="text-3xl text-orange-400 mb-8">Influencer Marketing Campaign</p>
       <p className="text-xl text-gray-400">
-        {new Date().toLocaleDateString('en-GB', { month: 'long', year: 'numeric' })}
+        {new Date().toLocaleDateString("en-GB", { month: "long", year: "numeric" })}
       </p>
     </div>,
 
@@ -235,7 +252,9 @@ export default function PresentationPage({ params }: PageProps) {
         </div>
         <div className="bg-gradient-to-br from-orange-500 to-orange-600 rounded-2xl p-8 flex flex-col justify-center">
           <p className="text-orange-100 text-xl mb-2">Total Engagement</p>
-          <p className="text-5xl font-bold text-white">{metrics.totalEngagement.toLocaleString()}</p>
+          <p className="text-5xl font-bold text-white">
+            {metrics.totalEngagement.toLocaleString()}
+          </p>
         </div>
         <div className="bg-gradient-to-br from-orange-500 to-orange-600 rounded-2xl p-8 flex flex-col justify-center">
           <p className="text-orange-100 text-xl mb-2">Live Influencers</p>
@@ -254,12 +273,20 @@ export default function PresentationPage({ params }: PageProps) {
           {engagementComparison?.isBetter && (
             <div className="flex items-center justify-center gap-2 text-green-400">
               <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
-                <path fillRule="evenodd" d="M5.293 9.707a1 1 0 010-1.414l4-4a1 1 0 011.414 0l4 4a1 1 0 01-1.414 1.414L11 7.414V15a1 1 0 11-2 0V7.414L6.707 9.707a1 1 0 01-1.414 0z" clipRule="evenodd" />
+                <path
+                  fillRule="evenodd"
+                  d="M5.293 9.707a1 1 0 010-1.414l4-4a1 1 0 011.414 0l4 4a1 1 0 01-1.414 1.414L11 7.414V15a1 1 0 11-2 0V7.414L6.707 9.707a1 1 0 01-1.414 0z"
+                  clipRule="evenodd"
+                />
               </svg>
-              <span className="text-xl">{Math.round(engagementComparison.percentageDiff)}% above industry avg</span>
+              <span className="text-xl">
+                {Math.round(engagementComparison.percentageDiff)}% above industry avg
+              </span>
             </div>
           )}
-          <p className="text-gray-500 mt-2">Industry avg: {formatBenchmarkValue('engagementRate')}</p>
+          <p className="text-gray-500 mt-2">
+            Industry avg: {formatBenchmarkValue("engagementRate")}
+          </p>
         </div>
         <div className="bg-gray-800 rounded-2xl p-8 flex flex-col justify-center text-center">
           <p className="text-gray-400 text-xl mb-4">Cost Per View</p>
@@ -267,25 +294,41 @@ export default function PresentationPage({ params }: PageProps) {
           {cpvComparison?.isBetter && (
             <div className="flex items-center justify-center gap-2 text-green-400">
               <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
-                <path fillRule="evenodd" d="M5.293 9.707a1 1 0 010-1.414l4-4a1 1 0 011.414 0l4 4a1 1 0 01-1.414 1.414L11 7.414V15a1 1 0 11-2 0V7.414L6.707 9.707a1 1 0 01-1.414 0z" clipRule="evenodd" />
+                <path
+                  fillRule="evenodd"
+                  d="M5.293 9.707a1 1 0 010-1.414l4-4a1 1 0 011.414 0l4 4a1 1 0 01-1.414 1.414L11 7.414V15a1 1 0 11-2 0V7.414L6.707 9.707a1 1 0 01-1.414 0z"
+                  clipRule="evenodd"
+                />
               </svg>
-              <span className="text-xl">{Math.round(cpvComparison.percentageDiff)}% better than avg</span>
+              <span className="text-xl">
+                {Math.round(cpvComparison.percentageDiff)}% better than avg
+              </span>
             </div>
           )}
-          <p className="text-gray-500 mt-2">Industry avg: {formatBenchmarkValue('costPerView')}</p>
+          <p className="text-gray-500 mt-2">Industry avg: {formatBenchmarkValue("costPerView")}</p>
         </div>
         <div className="bg-gray-800 rounded-2xl p-8 flex flex-col justify-center text-center">
           <p className="text-gray-400 text-xl mb-4">Cost Per Engagement</p>
-          <p className="text-5xl font-bold text-white mb-4">£{metrics.costPerEngagement.toFixed(2)}</p>
+          <p className="text-5xl font-bold text-white mb-4">
+            £{metrics.costPerEngagement.toFixed(2)}
+          </p>
           {cpeComparison?.isBetter && (
             <div className="flex items-center justify-center gap-2 text-green-400">
               <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
-                <path fillRule="evenodd" d="M5.293 9.707a1 1 0 010-1.414l4-4a1 1 0 011.414 0l4 4a1 1 0 01-1.414 1.414L11 7.414V15a1 1 0 11-2 0V7.414L6.707 9.707a1 1 0 01-1.414 0z" clipRule="evenodd" />
+                <path
+                  fillRule="evenodd"
+                  d="M5.293 9.707a1 1 0 010-1.414l4-4a1 1 0 011.414 0l4 4a1 1 0 01-1.414 1.414L11 7.414V15a1 1 0 11-2 0V7.414L6.707 9.707a1 1 0 01-1.414 0z"
+                  clipRule="evenodd"
+                />
               </svg>
-              <span className="text-xl">{Math.round(cpeComparison.percentageDiff)}% better than avg</span>
+              <span className="text-xl">
+                {Math.round(cpeComparison.percentageDiff)}% better than avg
+              </span>
             </div>
           )}
-          <p className="text-gray-500 mt-2">Industry avg: {formatBenchmarkValue('costPerEngagement')}</p>
+          <p className="text-gray-500 mt-2">
+            Industry avg: {formatBenchmarkValue("costPerEngagement")}
+          </p>
         </div>
       </div>
     </div>,
@@ -298,17 +341,24 @@ export default function PresentationPage({ params }: PageProps) {
           <h3 className="text-2xl font-semibold text-orange-400 mb-6">Highest Engagement</h3>
           <div className="space-y-4">
             {topByEngagement.map((inf, i) => (
-              <div key={inf.username} className="flex items-center gap-4 bg-gray-800 rounded-xl p-4">
+              <div
+                key={inf.username}
+                className="flex items-center gap-4 bg-gray-800 rounded-xl p-4"
+              >
                 <span className="text-3xl font-bold text-orange-500 w-12">#{i + 1}</span>
                 <img
                   src={`/profile-pics/${inf.username}.jpg`}
                   alt={inf.username}
                   className="w-14 h-14 rounded-full object-cover"
-                  onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }}
+                  onError={(e) => {
+                    (e.target as HTMLImageElement).style.display = "none";
+                  }}
                 />
                 <div className="flex-1">
                   <p className="text-white font-semibold text-lg">@{inf.username}</p>
-                  <p className="text-gray-400">{inf.totalEngagements.toLocaleString()} engagements</p>
+                  <p className="text-gray-400">
+                    {inf.totalEngagements.toLocaleString()} engagements
+                  </p>
                 </div>
               </div>
             ))}
@@ -318,13 +368,18 @@ export default function PresentationPage({ params }: PageProps) {
           <h3 className="text-2xl font-semibold text-orange-400 mb-6">Best Reach</h3>
           <div className="space-y-4">
             {topByReach.map((inf, i) => (
-              <div key={inf.username} className="flex items-center gap-4 bg-gray-800 rounded-xl p-4">
+              <div
+                key={inf.username}
+                className="flex items-center gap-4 bg-gray-800 rounded-xl p-4"
+              >
                 <span className="text-3xl font-bold text-orange-500 w-12">#{i + 1}</span>
                 <img
                   src={`/profile-pics/${inf.username}.jpg`}
                   alt={inf.username}
                   className="w-14 h-14 rounded-full object-cover"
-                  onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }}
+                  onError={(e) => {
+                    (e.target as HTMLImageElement).style.display = "none";
+                  }}
                 />
                 <div className="flex-1">
                   <p className="text-white font-semibold text-lg">@{inf.username}</p>
@@ -366,7 +421,7 @@ export default function PresentationPage({ params }: PageProps) {
             <div>
               <p className="text-blue-100 text-lg">Posts Live</p>
               <p className="text-4xl font-bold text-white">
-                {influencers.filter(inf => inf.postLive).length}
+                {influencers.filter((inf) => inf.postLive).length}
               </p>
             </div>
           </div>
@@ -375,7 +430,10 @@ export default function PresentationPage({ params }: PageProps) {
     </div>,
 
     // Slide 6: Summary
-    <div key="summary" className="flex flex-col items-center justify-center h-full text-center px-12">
+    <div
+      key="summary"
+      className="flex flex-col items-center justify-center h-full text-center px-12"
+    >
       <h2 className="text-4xl font-bold text-white mb-12">Campaign Summary</h2>
       <div className="grid grid-cols-4 gap-8 mb-12">
         <div>
@@ -383,11 +441,15 @@ export default function PresentationPage({ params }: PageProps) {
           <p className="text-xl text-gray-400 mt-2">Influencers</p>
         </div>
         <div>
-          <p className="text-5xl font-bold text-orange-400">{metrics.totalViews.toLocaleString()}</p>
+          <p className="text-5xl font-bold text-orange-400">
+            {metrics.totalViews.toLocaleString()}
+          </p>
           <p className="text-xl text-gray-400 mt-2">Total Views</p>
         </div>
         <div>
-          <p className="text-5xl font-bold text-orange-400">{metrics.totalEngagement.toLocaleString()}</p>
+          <p className="text-5xl font-bold text-orange-400">
+            {metrics.totalEngagement.toLocaleString()}
+          </p>
           <p className="text-xl text-gray-400 mt-2">Engagements</p>
         </div>
         <div>
@@ -396,7 +458,11 @@ export default function PresentationPage({ params }: PageProps) {
         </div>
       </div>
       <div className="flex items-center gap-8">
-        <img src={client.logo || '/keystone-logo.png'} alt={client.name} className="h-16 w-auto opacity-80" />
+        <img
+          src={client.logo || "/keystone-logo.png"}
+          alt={client.name}
+          className="h-16 w-auto opacity-80"
+        />
         <div className="text-left">
           <p className="text-gray-500">Powered by</p>
           <img src="/bark-social-logo.png" alt="Bark Social" className="h-10 w-auto mt-1" />
@@ -415,7 +481,12 @@ export default function PresentationPage({ params }: PageProps) {
             className="text-gray-400 hover:text-white transition-colors flex items-center gap-2"
           >
             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M10 19l-7-7m0 0l7-7m-7 7h18"
+              />
             </svg>
             Exit
           </button>
@@ -431,7 +502,7 @@ export default function PresentationPage({ params }: PageProps) {
                 key={i}
                 onClick={() => setCurrentSlide(i)}
                 className={`w-2 h-2 rounded-full transition-colors ${
-                  i === currentSlide ? 'bg-orange-500' : 'bg-gray-600 hover:bg-gray-500'
+                  i === currentSlide ? "bg-orange-500" : "bg-gray-600 hover:bg-gray-500"
                 }`}
               />
             ))}
@@ -458,14 +529,24 @@ export default function PresentationPage({ params }: PageProps) {
             {isFullscreen ? (
               <>
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 9L4 4m0 0v5m0-5h5m6 0l5 5m0 0v-5m0 5h-5m-6 10l-5-5m0 0h5m-5 0v5m16 0l-5-5m0 0h5m-5 0v5" />
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M9 9L4 4m0 0v5m0-5h5m6 0l5 5m0 0v-5m0 5h-5m-6 10l-5-5m0 0h5m-5 0v5m16 0l-5-5m0 0h5m-5 0v5"
+                  />
                 </svg>
                 Exit Fullscreen
               </>
             ) : (
               <>
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"
+                  />
                 </svg>
                 Fullscreen
               </>
@@ -487,9 +568,7 @@ export default function PresentationPage({ params }: PageProps) {
           }
         }}
       >
-        <div className="absolute inset-0">
-          {slides[currentSlide]}
-        </div>
+        <div className="absolute inset-0">{slides[currentSlide]}</div>
 
         {/* Navigation Arrows */}
         {currentSlide > 0 && (
@@ -501,7 +580,12 @@ export default function PresentationPage({ params }: PageProps) {
             className="absolute left-4 top-1/2 -translate-y-1/2 bg-gray-800/80 hover:bg-gray-700 text-white p-3 rounded-full transition-colors"
           >
             <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M15 19l-7-7 7-7"
+              />
             </svg>
           </button>
         )}
@@ -519,7 +603,6 @@ export default function PresentationPage({ params }: PageProps) {
           </button>
         )}
       </div>
-
     </div>
   );
 }

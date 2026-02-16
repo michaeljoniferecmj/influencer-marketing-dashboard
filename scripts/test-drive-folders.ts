@@ -1,16 +1,16 @@
-import { GoogleDriveService } from '../services/google-drive';
-import { getClient } from '../config/clients';
+import { GoogleDriveService } from "../services/google-drive";
+import { getClient } from "../config/clients";
 
 async function main() {
-  const client = getClient('keystone-cosmetics');
+  const client = getClient("keystone-cosmetics");
   if (!client) {
-    console.error('Client not found');
+    console.error("Client not found");
     return;
   }
 
   const driveService = new GoogleDriveService();
 
-  console.log('📁 Fetching folders from Google Drive...\n');
+  console.log("📁 Fetching folders from Google Drive...\n");
 
   // List all folders in the Keystone Cosmetics content folder
   const folders = await driveService.getAllInfluencerFolders(client.driveContentFolderId);

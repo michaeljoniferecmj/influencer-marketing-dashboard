@@ -104,8 +104,19 @@ export function DashboardLoadingSkeleton() {
             <table className="min-w-full divide-y divide-gray-200">
               <thead className="bg-gray-50">
                 <tr>
-                  {['Influencer', 'Followers', 'Stories', 'Story Views', 'Post Views', 'Engagement', 'Post'].map((header) => (
-                    <th key={header} className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  {[
+                    "Influencer",
+                    "Followers",
+                    "Stories",
+                    "Story Views",
+                    "Post Views",
+                    "Engagement",
+                    "Post",
+                  ].map((header) => (
+                    <th
+                      key={header}
+                      className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
+                    >
                       {header}
                     </th>
                   ))}

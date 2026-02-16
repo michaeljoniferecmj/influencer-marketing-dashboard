@@ -1,7 +1,7 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
-import Image from 'next/image';
+import { useState } from "react";
+import Image from "next/image";
 
 interface PasswordGateProps {
   onAuthenticated: () => void;
@@ -18,8 +18,8 @@ export default function PasswordGate({
   clientSlug,
   clientLogo,
 }: PasswordGateProps) {
-  const [password, setPassword] = useState('');
-  const [error, setError] = useState('');
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -27,8 +27,8 @@ export default function PasswordGate({
     if (password === expectedPassword) {
       onAuthenticated();
     } else {
-      setError('Incorrect password');
-      setPassword('');
+      setError("Incorrect password");
+      setPassword("");
     }
   };
 
@@ -39,26 +39,19 @@ export default function PasswordGate({
         <div className="flex items-center justify-center gap-6 mb-6">
           <div className="relative w-32 h-16">
             <Image
-              src={clientLogo || '/keystone-logo.png'}
+              src={clientLogo || "/keystone-logo.png"}
               alt={clientName}
               fill
               className="object-contain"
             />
           </div>
           <div className="relative w-32 h-16">
-            <Image
-              src="/bark-social-logo.png"
-              alt="Bark Social"
-              fill
-              className="object-contain"
-            />
+            <Image src="/bark-social-logo.png" alt="Bark Social" fill className="object-contain" />
           </div>
         </div>
 
         <h1 className="text-2xl font-bold text-center mb-6">{clientName}</h1>
-        <p className="text-gray-600 text-center mb-8">
-          Enter the password to access the dashboard
-        </p>
+        <p className="text-gray-600 text-center mb-8">Enter the password to access the dashboard</p>
 
         <form onSubmit={handleSubmit}>
           <input
@@ -66,7 +59,7 @@ export default function PasswordGate({
             value={password}
             onChange={(e) => {
               setPassword(e.target.value);
-              setError('');
+              setError("");
             }}
             placeholder="Enter password"
             className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500 mb-4 text-black"
@@ -74,9 +67,7 @@ export default function PasswordGate({
             suppressHydrationWarning
           />
 
-          {error && (
-            <p className="text-red-500 text-sm mb-4 text-center">{error}</p>
-          )}
+          {error && <p className="text-red-500 text-sm mb-4 text-center">{error}</p>}
 
           <button
             type="submit"

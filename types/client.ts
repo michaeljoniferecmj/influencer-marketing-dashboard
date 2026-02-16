@@ -8,7 +8,7 @@ export interface ClientConfig {
   logo?: string;
   discoveryUrl?: string;
   themeColor?: string;
-  currency?: 'GBP' | 'AUD' | 'USD' | 'EUR'; // Currency for cost metrics (CPV, CPE)
+  currency?: "GBP" | "AUD" | "USD" | "EUR"; // Currency for cost metrics (CPV, CPE)
   metricColumns: {
     impressions: string;
     totalViews: string;
@@ -122,7 +122,7 @@ export interface Influencer {
 export interface ContentItem {
   filename: string;
   url: string;
-  type: 'image' | 'video';
+  type: "image" | "video";
   date?: string;
 }
 

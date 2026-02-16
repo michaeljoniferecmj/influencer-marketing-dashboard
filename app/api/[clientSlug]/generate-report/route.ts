@@ -1,8 +1,8 @@
-import { NextRequest, NextResponse } from 'next/server';
-import { getClient } from '@/config/clients';
-import { GoogleSheetsService } from '@/services/google-sheets';
-import { cache } from '@/lib/cache';
-import puppeteer from 'puppeteer';
+import { NextRequest, NextResponse } from "next/server";
+import { getClient } from "@/config/clients";
+import { GoogleSheetsService } from "@/services/google-sheets";
+import { cache } from "@/lib/cache";
+import puppeteer from "puppeteer";
 
 export async function POST(
   request: NextRequest,
@@ -13,7 +13,7 @@ export async function POST(
     const client = getClient(clientSlug);
 
     if (!client) {
-      return NextResponse.json({ error: 'Client not found' }, { status: 404 });
+      return NextResponse.json({ error: "Client not found" }, { status: 404 });
     }
 
     // Try to get from cache first
@@ -42,12 +42,12 @@ export async function POST(
     const browser = await puppeteer.launch({
       headless: true,
       args: [
-        '--no-sandbox',
-        '--disable-setuid-sandbox',
-        '--disable-dev-shm-usage',
-        '--disable-accelerated-2d-canvas',
-        '--disable-gpu',
-        '--force-color-profile=srgb',
+        "--no-sandbox",
+        "--disable-setuid-sandbox",
+        "--disable-dev-shm-usage",
+        "--disable-accelerated-2d-canvas",
+        "--disable-gpu",
+        "--force-color-profile=srgb",
       ],
     });
 
@@ -61,11 +61,11 @@ export async function POST(
     });
 
     // Emulate print media
-    await page.emulateMediaType('print');
+    await page.emulateMediaType("print");
 
     // Navigate to report page
     const reportUrl = `http://localhost:${process.env.PORT || 3000}/${clientSlug}/report`;
-    await page.goto(reportUrl, { waitUntil: 'networkidle0' });
+    await page.goto(reportUrl, { waitUntil: "networkidle0" });
 
     // Inject CSS to fix unsupported color functions, ensure compatibility, and force desktop layout
     await page.addStyleTag({
@@ -135,41 +135,38 @@ export async function POST(
             font-size: 0.875rem !important;
           }
         }
-      `
+      `,
     });
 
     // Wait a bit for any dynamic content to load
-    await new Promise(resolve => setTimeout(resolve, 1000));
+    await new Promise((resolve) => setTimeout(resolve, 1000));
 
     // Generate PDF
     const pdf = await page.pdf({
-      format: 'A4',
+      format: "A4",
       printBackground: true,
       margin: {
-        top: '10mm',
-        right: '10mm',
-        bottom: '10mm',
-        left: '10mm',
+        top: "10mm",
+        right: "10mm",
+        bottom: "10mm",
+        left: "10mm",
       },
     });
 
     await browser.close();
 
     // Get current date for filename
-    const currentDate = new Date().toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+    const currentDate = new Date().toLocaleDateString("en-US", { month: "long", year: "numeric" });
 
     // Return PDF
     return new NextResponse(Buffer.from(pdf), {
       headers: {
-        'Content-Type': 'application/pdf',
-        'Content-Disposition': `attachment; filename="${client.name} - ${currentDate} - Report.pdf"`,
+        "Content-Type": "application/pdf",
+        "Content-Disposition": `attachment; filename="${client.name} - ${currentDate} - Report.pdf"`,
       },
     });
   } catch (error) {
-    console.error('Error generating report:', error);
-    return NextResponse.json(
-      { error: 'Failed to generate report' },
-      { status: 500 }
-    );
+    console.error("Error generating report:", error);
+    return NextResponse.json({ error: "Failed to generate report" }, { status: 500 });
   }
 }

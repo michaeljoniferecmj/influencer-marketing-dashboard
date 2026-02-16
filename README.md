@@ -1,10 +1,8 @@
-
 # Influencer Marketing Dashboard
 
 ![Influencer Marketing Dashboard Landing Page](./images/landingpage.png)
 
 This is a [Next.js](https://nextjs.org) project designed for tracking and analyzing influencer marketing campaigns.
-
 
 ## Getting Started
 
@@ -43,18 +41,18 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
 
 ## Client Dashboards
 
-| Keystone Cosmetics | Sons UK |
-|:---:|:---:|
+|                     Keystone Cosmetics                     |               Sons UK                |
+| :--------------------------------------------------------: | :----------------------------------: |
 | !["Keystone Cosmetics"](./images/Keystone%20Cosmetics.jpg) | !["Sons UK"](./images/Sons%20UK.jpg) |
 
-| Gtechniq | Ayu Cosmetics |
-|:---:|:---:|
+|               Gtechniq               |                  Ayu Cosmetics                   |
+| :----------------------------------: | :----------------------------------------------: |
 | !["Gtechniq"](./images/Gtechniq.jpg) | !["Ayu Cosmetics"](./images/Ayu%20Cosmetics.jpg) |
 
-| Hair Tools | Gymrace |
-|:---:|:---:|
+|                 Hair Tools                 |              Gymrace               |
+| :----------------------------------------: | :--------------------------------: |
 | !["Hair Tools"](./images/Hair%20Tools.jpg) | !["Gymrace"](./images/Gymrace.jpg) |
 
-| Cadello | |
-|:---:|:---:|
-| !["Cadello"](./images/Cadello.jpg) | |
+|              Cadello               |     |
+| :--------------------------------: | :-: |
+| !["Cadello"](./images/Cadello.jpg) |     |
