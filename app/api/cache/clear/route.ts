@@ -1,5 +1,5 @@
-import { NextRequest, NextResponse } from 'next/server';
-import { cache } from '@/lib/cache';
+import { NextRequest, NextResponse } from "next/server";
+import { cache } from "@/lib/cache";
 
 /**
  * Clear cache for a specific client or all cache
@@ -10,7 +10,7 @@ import { cache } from '@/lib/cache';
 export async function DELETE(request: NextRequest) {
   try {
     const { searchParams } = new URL(request.url);
-    const clientSlug = searchParams.get('client');
+    const clientSlug = searchParams.get("client");
 
     if (clientSlug) {
       // Clear cache for specific client
@@ -28,13 +28,13 @@ export async function DELETE(request: NextRequest) {
 
       return NextResponse.json({
         success: true,
-        message: 'All cache cleared',
+        message: "All cache cleared",
       });
     }
   } catch (error: any) {
-    console.error('Error clearing cache:', error);
+    console.error("Error clearing cache:", error);
     return NextResponse.json(
-      { error: 'Failed to clear cache', details: error.message },
+      { error: "Failed to clear cache", details: error.message },
       { status: 500 }
     );
   }

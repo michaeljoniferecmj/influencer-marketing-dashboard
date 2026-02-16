@@ -1,8 +1,8 @@
-import { NextRequest, NextResponse } from 'next/server';
-import { getClient } from '@/config/clients';
-import { GoogleSheetsService } from '@/services/google-sheets';
-import * as fs from 'fs';
-import * as path from 'path';
+import { NextRequest, NextResponse } from "next/server";
+import { getClient } from "@/config/clients";
+import { GoogleSheetsService } from "@/services/google-sheets";
+import * as fs from "fs";
+import * as path from "path";
 
 export async function POST(
   request: NextRequest,
@@ -13,13 +13,13 @@ export async function POST(
     const client = getClient(clientSlug);
 
     if (!client) {
-      return NextResponse.json({ error: 'Client not found' }, { status: 404 });
+      return NextResponse.json({ error: "Client not found" }, { status: 404 });
     }
 
     // Get current date for snapshot
     const now = new Date();
     const year = now.getFullYear();
-    const month = String(now.getMonth() + 1).padStart(2, '0');
+    const month = String(now.getMonth() + 1).padStart(2, "0");
     const snapshotDate = `${year}-${month}`;
 
     // Fetch current data
@@ -36,7 +36,7 @@ export async function POST(
     };
 
     // Save snapshot to file
-    const snapshotsDir = path.join(process.cwd(), 'snapshots', clientSlug);
+    const snapshotsDir = path.join(process.cwd(), "snapshots", clientSlug);
     if (!fs.existsSync(snapshotsDir)) {
       fs.mkdirSync(snapshotsDir, { recursive: true });
     }
@@ -50,9 +50,9 @@ export async function POST(
       message: `Snapshot saved for ${snapshotDate}`,
     });
   } catch (error: any) {
-    console.error('Error saving snapshot:', error);
+    console.error("Error saving snapshot:", error);
     return NextResponse.json(
-      { error: 'Failed to save snapshot', details: error.message },
+      { error: "Failed to save snapshot", details: error.message },
       { status: 500 }
     );
   }

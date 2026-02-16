@@ -1,7 +1,7 @@
-'use client';
+"use client";
 
-import React, { useState, useMemo } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import React, { useState, useMemo } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import {
   Search,
   TrendingUp,
@@ -11,12 +11,12 @@ import {
   BarChart3,
   PieChart,
   Activity,
-  Sparkles
-} from 'lucide-react';
-import { clsx, type ClassValue } from 'clsx';
-import { twMerge } from 'tailwind-merge';
-import Link from 'next/link';
-import { getAllClients } from '@/config/clients';
+  Sparkles,
+} from "lucide-react";
+import { clsx, type ClassValue } from "clsx";
+import { twMerge } from "tailwind-merge";
+import Link from "next/link";
+import { getAllClients } from "@/config/clients";
 
 // === UTILITY ===
 function cn(...inputs: ClassValue[]) {
@@ -27,28 +27,34 @@ function cn(...inputs: ClassValue[]) {
 // This maps client names to specific mock categories.
 // Colors are now pulled directly from config/clients.ts (themeColor).
 const CLIENT_META: Record<string, { category: string }> = {
-  'Keystone Cosmetics': { category: 'Beauty' },
-  'Sons UK': { category: 'Health' },
-  'Gtechniq': { category: 'Automotive' },
-  'Ayu Cosmetics': { category: 'Beauty' },
-  'Hair Tools': { category: 'Professional' },
-  'Gymrace': { category: 'Fitness' },
-  'Secret Food Tours': { category: 'Travel' },
-  'Gold Crush Cocktails': { category: 'Beverage' },
-  'HeadQuarters': { category: 'Wellness' },
-  'Kingsley & Harper': { category: 'Fashion' },
-  'Cadello': { category: 'Beverage' },
+  "Keystone Cosmetics": { category: "Beauty" },
+  "Sons UK": { category: "Health" },
+  Gtechniq: { category: "Automotive" },
+  "Ayu Cosmetics": { category: "Beauty" },
+  "Hair Tools": { category: "Professional" },
+  Gymrace: { category: "Fitness" },
+  "Secret Food Tours": { category: "Travel" },
+  "Gold Crush Cocktails": { category: "Beverage" },
+  HeadQuarters: { category: "Wellness" },
+  "Kingsley & Harper": { category: "Fashion" },
+  Cadello: { category: "Beverage" },
 };
 
 // Default fallback visual
-const DEFAULT_META = { category: 'Client' };
+const DEFAULT_META = { category: "Client" };
 
 // === COMPONENTS ===
 
 // 1. Modern Glass Card Component
-const ClientCard = ({ client, index }: { client: { name: string; slug: string; themeColor?: string; category: string }, index: number }) => {
+const ClientCard = ({
+  client,
+  index,
+}: {
+  client: { name: string; slug: string; themeColor?: string; category: string };
+  index: number;
+}) => {
   // Use config themeColor or default to Indigo if missing
-  const themeColor = client.themeColor || '#6366f1';
+  const themeColor = client.themeColor || "#6366f1";
 
   const CardContent = (
     <motion.div
@@ -59,32 +65,29 @@ const ClientCard = ({ client, index }: { client: { name: string; slug: string; t
       className="group relative overflow-hidden rounded-2xl bg-slate-900/50 border border-slate-800 p-6 backdrop-blur-xl transition-all duration-300 hover:border-slate-600 hover:shadow-2xl hover:shadow-indigo-500/10 cursor-pointer h-full"
       style={{
         // subtle glow on hover based on theme color
-        ['--theme-color' as any]: themeColor
+        ["--theme-color" as any]: themeColor,
       }}
     >
       {/* Gradient Glow Effect on Hover */}
       <div
         className="absolute -inset-1 opacity-0 group-hover:opacity-20 blur-xl transition-opacity duration-500"
         style={{
-          background: `linear-gradient(to right, ${themeColor}, ${themeColor})`
+          background: `linear-gradient(to right, ${themeColor}, ${themeColor})`,
         }}
       />
 
       {/* Card Content */}
       <div className="relative z-10 flex flex-col h-full">
         <div className="flex justify-between items-start mb-4">
-          <div
-            className="p-3 rounded-xl bg-slate-800/50 border border-slate-700 group-hover:border-[var(--theme-color)] transition-colors duration-300"
-          >
-            <Sparkles
-              className="w-6 h-6"
-              style={{ color: themeColor }}
-            />
+          <div className="p-3 rounded-xl bg-slate-800/50 border border-slate-700 group-hover:border-[var(--theme-color)] transition-colors duration-300">
+            <Sparkles className="w-6 h-6" style={{ color: themeColor }} />
           </div>
-          <span className={cn(
-            "px-3 py-1 text-xs font-medium rounded-full bg-slate-800 border border-slate-700 text-slate-300",
-            "group-hover:bg-slate-700 transition-colors"
-          )}>
+          <span
+            className={cn(
+              "px-3 py-1 text-xs font-medium rounded-full bg-slate-800 border border-slate-700 text-slate-300",
+              "group-hover:bg-slate-700 transition-colors"
+            )}
+          >
             {client.category}
           </span>
         </div>
@@ -100,11 +103,7 @@ const ClientCard = ({ client, index }: { client: { name: string; slug: string; t
   );
 
   return (
-    <Link
-      href={`/${client.slug}`}
-      className="block h-full"
-      target="_blank"
-    >
+    <Link href={`/${client.slug}`} className="block h-full" target="_blank">
       {CardContent}
     </Link>
   );
@@ -112,14 +111,14 @@ const ClientCard = ({ client, index }: { client: { name: string; slug: string; t
 
 // === MAIN APP COMPONENT ===
 export default function InfluencerDashboard() {
-  const [searchQuery, setSearchQuery] = useState('');
+  const [searchQuery, setSearchQuery] = useState("");
 
   // Merge real client configuration with visuals
   const clientsData = useMemo(() => {
     const realClients = getAllClients();
-    return realClients.map(client => {
+    return realClients.map((client) => {
       // Find matching meta configuration
-      const metaKey = Object.keys(CLIENT_META).find(key => client.name.includes(key));
+      const metaKey = Object.keys(CLIENT_META).find((key) => client.name.includes(key));
       const meta = metaKey ? CLIENT_META[metaKey] : DEFAULT_META;
 
       return {
@@ -134,9 +133,10 @@ export default function InfluencerDashboard() {
 
   // Filter logic
   const filteredClients = useMemo(() => {
-    return clientsData.filter(client =>
-      client.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      client.category.toLowerCase().includes(searchQuery.toLowerCase())
+    return clientsData.filter(
+      (client) =>
+        client.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        client.category.toLowerCase().includes(searchQuery.toLowerCase())
     );
   }, [searchQuery, clientsData]);
 
@@ -150,7 +150,6 @@ export default function InfluencerDashboard() {
       </div>
 
       <div className="relative max-w-7xl mx-auto px-6 py-12 md:py-20">
-
         {/* Header Section */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-8">
           <div className="space-y-2">
@@ -167,7 +166,10 @@ export default function InfluencerDashboard() {
               animate={{ opacity: 1, y: 0 }}
               className="text-4xl md:text-5xl font-bold text-white tracking-tight"
             >
-              Influencer Marketing <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-cyan-400">Hub</span>
+              Influencer Marketing{" "}
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-cyan-400">
+                Hub
+              </span>
             </motion.h1>
             <motion.p
               initial={{ opacity: 0 }}
@@ -175,7 +177,8 @@ export default function InfluencerDashboard() {
               transition={{ delay: 0.1 }}
               className="text-slate-400 text-lg max-w-xl"
             >
-              Select a client to view their detailed performance metrics, influencer rosters, and campaign analytics.
+              Select a client to view their detailed performance metrics, influencer rosters, and
+              campaign analytics.
             </motion.p>
           </div>
 
@@ -205,7 +208,7 @@ export default function InfluencerDashboard() {
 
         {/* Main Grid Content */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-          <AnimatePresence mode='popLayout'>
+          <AnimatePresence mode="popLayout">
             {filteredClients.map((client, index) => (
               <ClientCard key={client.id} client={client} index={index} />
             ))}

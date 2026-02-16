@@ -1,6 +1,6 @@
-'use client';
+"use client";
 
-import { Influencer } from '@/types/client';
+import { Influencer } from "@/types/client";
 
 interface InfluencerCardProps {
   influencer: Influencer;
@@ -25,7 +25,7 @@ export default function InfluencerCard({ influencer, onStoriesClick }: Influence
                 alt={influencer.username}
                 className="w-full h-full object-cover rounded-full"
                 onError={(e) => {
-                  (e.target as HTMLImageElement).style.display = 'none';
+                  (e.target as HTMLImageElement).style.display = "none";
                 }}
               />
             </div>
@@ -40,9 +40,7 @@ export default function InfluencerCard({ influencer, onStoriesClick }: Influence
           >
             @{influencer.username}
           </a>
-          <p className="text-sm text-gray-600">
-            {influencer.followers.toLocaleString()} followers
-          </p>
+          <p className="text-sm text-gray-600">{influencer.followers.toLocaleString()} followers</p>
         </div>
       </div>
 

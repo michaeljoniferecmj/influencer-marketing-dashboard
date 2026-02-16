@@ -1,9 +1,9 @@
-import { google } from 'googleapis';
-import * as fs from 'fs';
-import * as path from 'path';
-import { ContentItem, Report } from '../types/client';
+import { google } from "googleapis";
+import * as fs from "fs";
+import * as path from "path";
+import { ContentItem, Report } from "../types/client";
 
-const CREDENTIALS_PATH = path.join(process.cwd(), 'google-credentials.json');
+const CREDENTIALS_PATH = path.join(process.cwd(), "google-credentials.json");
 
 export class GoogleDriveService {
   private drive: any;
@@ -16,17 +16,19 @@ export class GoogleDriveService {
       credentials = JSON.parse(process.env.GOOGLE_APPLICATION_CREDENTIALS_JSON);
     } else if (fs.existsSync(CREDENTIALS_PATH)) {
       // Fall back to file (for local development)
-      credentials = JSON.parse(fs.readFileSync(CREDENTIALS_PATH, 'utf-8'));
+      credentials = JSON.parse(fs.readFileSync(CREDENTIALS_PATH, "utf-8"));
     } else {
-      throw new Error('Google credentials not found. Set GOOGLE_APPLICATION_CREDENTIALS_JSON environment variable or add google-credentials.json file.');
+      throw new Error(
+        "Google credentials not found. Set GOOGLE_APPLICATION_CREDENTIALS_JSON environment variable or add google-credentials.json file."
+      );
     }
 
     const auth = new google.auth.GoogleAuth({
       credentials,
-      scopes: ['https://www.googleapis.com/auth/drive.readonly'],
+      scopes: ["https://www.googleapis.com/auth/drive.readonly"],
     });
 
-    this.drive = google.drive({ version: 'v3', auth });
+    this.drive = google.drive({ version: "v3", auth });
   }
 
   /**
@@ -35,8 +37,8 @@ export class GoogleDriveService {
   async listFiles(folderId: string): Promise<any[]> {
     const response = await this.drive.files.list({
       q: `'${folderId}' in parents and trashed = false`,
-      fields: 'files(id, name, mimeType, webViewLink, webContentLink)',
-      orderBy: 'name',
+      fields: "files(id, name, mimeType, webViewLink, webContentLink)",
+      orderBy: "name",
     });
 
     return response.data.files || [];
@@ -56,7 +58,7 @@ export class GoogleDriveService {
     const folders = await this.listFiles(contentFolderId);
 
     // Clean username (remove @ if present)
-    const cleanUsername = username.replace('@', '').toLowerCase();
+    const cleanUsername = username.replace("@", "").toLowerCase();
 
     // Find the folder matching username or email
     const influencerFolder = folders.find((folder) => {
@@ -91,15 +93,17 @@ export class GoogleDriveService {
     const contents = await this.listFiles(influencerFolder.id);
 
     // Separate folders and files
-    const subfolders = contents.filter(item => item.mimeType === 'application/vnd.google-apps.folder');
-    const files = contents.filter(item => item.mimeType !== 'application/vnd.google-apps.folder');
+    const subfolders = contents.filter(
+      (item) => item.mimeType === "application/vnd.google-apps.folder"
+    );
+    const files = contents.filter((item) => item.mimeType !== "application/vnd.google-apps.folder");
 
     // Check if there are subfolders for stories/posts
-    const storiesFolder = subfolders.find((f) =>
-      f.name.toLowerCase().includes('stories') || f.name.toLowerCase().includes('story')
+    const storiesFolder = subfolders.find(
+      (f) => f.name.toLowerCase().includes("stories") || f.name.toLowerCase().includes("story")
     );
-    const postsFolder = subfolders.find((f) =>
-      f.name.toLowerCase().includes('posts') || f.name.toLowerCase().includes('post')
+    const postsFolder = subfolders.find(
+      (f) => f.name.toLowerCase().includes("posts") || f.name.toLowerCase().includes("post")
     );
 
     let stories: ContentItem[] = [];
@@ -110,7 +114,7 @@ export class GoogleDriveService {
       stories = await this.getContentItems(storiesFolder.id);
     } else {
       // Otherwise, treat all image/video files in the main folder as stories
-      stories = files.map(file => this.fileToContentItem(file)).filter(item => item !== null);
+      stories = files.map((file) => this.fileToContentItem(file)).filter((item) => item !== null);
     }
 
     if (postsFolder) {
@@ -127,15 +131,15 @@ export class GoogleDriveService {
    */
   private async getContentItems(folderId: string): Promise<ContentItem[]> {
     const files = await this.listFiles(folderId);
-    return files.map(file => this.fileToContentItem(file)).filter(item => item !== null);
+    return files.map((file) => this.fileToContentItem(file)).filter((item) => item !== null);
   }
 
   /**
    * Convert a Drive file to a ContentItem
    */
   private fileToContentItem(file: any): ContentItem {
-    const isVideo = file.mimeType?.startsWith('video/');
-    const isImage = file.mimeType?.startsWith('image/');
+    const isVideo = file.mimeType?.startsWith("video/");
+    const isImage = file.mimeType?.startsWith("image/");
 
     // Skip non-media files
     if (!isVideo && !isImage) {
@@ -152,7 +156,7 @@ export class GoogleDriveService {
     return {
       filename: file.name,
       url: proxyUrl,
-      type: isVideo ? 'video' : 'image',
+      type: isVideo ? "video" : "image",
       date,
     };
   }
@@ -166,7 +170,7 @@ export class GoogleDriveService {
     const files = await this.listFiles(reportsFolderId);
 
     return files
-      .filter((file) => file.mimeType === 'application/pdf')
+      .filter((file) => file.mimeType === "application/pdf")
       .map((file) => {
         // Extract month from filename (e.g., "2025-01.pdf" -> "January 2025")
         const monthMatch = file.name.match(/(\d{4})-(\d{2})/);
@@ -176,8 +180,18 @@ export class GoogleDriveService {
           const year = monthMatch[1];
           const monthNum = parseInt(monthMatch[2]);
           const monthNames = [
-            'January', 'February', 'March', 'April', 'May', 'June',
-            'July', 'August', 'September', 'October', 'November', 'December'
+            "January",
+            "February",
+            "March",
+            "April",
+            "May",
+            "June",
+            "July",
+            "August",
+            "September",
+            "October",
+            "November",
+            "December",
           ];
           month = `${monthNames[monthNum - 1]} ${year}`;
         }

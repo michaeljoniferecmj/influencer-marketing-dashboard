@@ -1,7 +1,7 @@
-import { NextRequest, NextResponse } from 'next/server';
-import { getClient } from '@/config/clients';
-import * as fs from 'fs';
-import * as path from 'path';
+import { NextRequest, NextResponse } from "next/server";
+import { getClient } from "@/config/clients";
+import * as fs from "fs";
+import * as path from "path";
 
 export async function GET(
   request: NextRequest,
@@ -12,27 +12,22 @@ export async function GET(
     const client = getClient(clientSlug);
 
     if (!client) {
-      return NextResponse.json({ error: 'Client not found' }, { status: 404 });
+      return NextResponse.json({ error: "Client not found" }, { status: 404 });
     }
 
-    const snapshotPath = path.join(
-      process.cwd(),
-      'snapshots',
-      clientSlug,
-      `${snapshotDate}.json`
-    );
+    const snapshotPath = path.join(process.cwd(), "snapshots", clientSlug, `${snapshotDate}.json`);
 
     if (!fs.existsSync(snapshotPath)) {
-      return NextResponse.json({ error: 'Snapshot not found' }, { status: 404 });
+      return NextResponse.json({ error: "Snapshot not found" }, { status: 404 });
     }
 
-    const snapshotData = JSON.parse(fs.readFileSync(snapshotPath, 'utf-8'));
+    const snapshotData = JSON.parse(fs.readFileSync(snapshotPath, "utf-8"));
 
     return NextResponse.json(snapshotData);
   } catch (error: any) {
-    console.error('Error loading snapshot:', error);
+    console.error("Error loading snapshot:", error);
     return NextResponse.json(
-      { error: 'Failed to load snapshot', details: error.message },
+      { error: "Failed to load snapshot", details: error.message },
       { status: 500 }
     );
   }

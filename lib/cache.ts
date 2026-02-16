@@ -34,7 +34,7 @@ class MemoryCache {
    * Set a value in cache with TTL in seconds
    */
   set<T>(key: string, data: T, ttlSeconds: number = 300): void {
-    const expiresAt = Date.now() + (ttlSeconds * 1000);
+    const expiresAt = Date.now() + ttlSeconds * 1000;
     this.cache.set(key, { data, expiresAt });
   }
 
@@ -69,8 +69,11 @@ class MemoryCache {
 export const cache = new MemoryCache();
 
 // Run cleanup every 5 minutes
-if (typeof setInterval !== 'undefined') {
-  setInterval(() => {
-    cache.cleanup();
-  }, 5 * 60 * 1000);
+if (typeof setInterval !== "undefined") {
+  setInterval(
+    () => {
+      cache.cleanup();
+    },
+    5 * 60 * 1000
+  );
 }

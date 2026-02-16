@@ -3,9 +3,7 @@
     "monthlyReport": {
       "enabled": true,
       "cronTime": "0 9 1 * *",
-      "recipients": [
-        "fionn@terrieragency.com"
-      ]
+      "recipients": ["fionn@terrieragency.com"]
     },
     "weeklyDataRefresh": {
       "enabled": false,

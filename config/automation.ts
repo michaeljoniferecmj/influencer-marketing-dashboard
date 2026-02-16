@@ -24,20 +24,20 @@ export const defaultAutomationConfig: AutomationConfig = {
   schedules: {
     monthlyReport: {
       enabled: false,
-      cronTime: '0 9 1 * *', // 9am on 1st of every month
+      cronTime: "0 9 1 * *", // 9am on 1st of every month
       recipients: [],
     },
     weeklyDataRefresh: {
       enabled: false,
-      cronTime: '0 8 * * 1', // 8am every Monday
+      cronTime: "0 8 * * 1", // 8am every Monday
     },
     dailyDataRefresh: {
       enabled: false,
-      cronTime: '0 6 * * *', // 6am every day
+      cronTime: "0 6 * * *", // 6am every day
     },
     monthlySnapshot: {
       enabled: false,
-      cronTime: '0 23 28-31 * *', // 11pm on last 4 days of month (ensures it runs on last day)
+      cronTime: "0 23 28-31 * *", // 11pm on last 4 days of month (ensures it runs on last day)
     },
   },
 };

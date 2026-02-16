@@ -1,7 +1,7 @@
-'use client';
+"use client";
 
-import { useState, useEffect } from 'react';
-import { ContentItem } from '@/types/client';
+import { useState, useEffect } from "react";
+import { ContentItem } from "@/types/client";
 
 interface StoriesModalProps {
   isOpen: boolean;
@@ -10,12 +10,7 @@ interface StoriesModalProps {
   clientSlug: string;
 }
 
-export default function StoriesModal({
-  isOpen,
-  onClose,
-  username,
-  clientSlug,
-}: StoriesModalProps) {
+export default function StoriesModal({ isOpen, onClose, username, clientSlug }: StoriesModalProps) {
   const [stories, setStories] = useState<ContentItem[]>([]);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [loading, setLoading] = useState(true);
@@ -29,14 +24,12 @@ export default function StoriesModal({
   const fetchStories = async () => {
     setLoading(true);
     try {
-      const response = await fetch(
-        `/api/${clientSlug}/influencer/${username}/content`
-      );
+      const response = await fetch(`/api/${clientSlug}/influencer/${username}/content`);
       const data = await response.json();
       setStories(data.stories || []);
       setCurrentIndex(0);
     } catch (error) {
-      console.error('Error fetching stories:', error);
+      console.error("Error fetching stories:", error);
     } finally {
       setLoading(false);
     }
@@ -67,7 +60,10 @@ export default function StoriesModal({
         </div>
 
         {/* Content */}
-        <div className="w-full h-full flex items-center justify-center" style={{ backgroundColor: '#F1890F' }}>
+        <div
+          className="w-full h-full flex items-center justify-center"
+          style={{ backgroundColor: "#F1890F" }}
+        >
           {loading ? (
             <p className="text-white">Loading stories...</p>
           ) : stories.length === 0 ? (
@@ -76,7 +72,7 @@ export default function StoriesModal({
             <>
               {/* Current Story */}
               <div className="relative w-full h-full flex items-center justify-center">
-                {stories[currentIndex].type === 'video' ? (
+                {stories[currentIndex].type === "video" ? (
                   <video
                     src={stories[currentIndex].url}
                     controls
@@ -100,8 +96,19 @@ export default function StoriesModal({
                     className="absolute left-4 top-1/2 -translate-y-1/2 bg-white/90 hover:bg-white text-gray-800 p-3 rounded-full transition-all shadow-lg"
                     aria-label="Previous story"
                   >
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2.5} stroke="currentColor" className="w-6 h-6">
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      strokeWidth={2.5}
+                      stroke="currentColor"
+                      className="w-6 h-6"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        d="M15.75 19.5L8.25 12l7.5-7.5"
+                      />
                     </svg>
                   </button>
                   <button
@@ -109,8 +116,19 @@ export default function StoriesModal({
                     className="absolute right-4 top-1/2 -translate-y-1/2 bg-white/90 hover:bg-white text-gray-800 p-3 rounded-full transition-all shadow-lg"
                     aria-label="Next story"
                   >
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2.5} stroke="currentColor" className="w-6 h-6">
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      strokeWidth={2.5}
+                      stroke="currentColor"
+                      className="w-6 h-6"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        d="M8.25 4.5l7.5 7.5-7.5 7.5"
+                      />
                     </svg>
                   </button>
                 </>
@@ -123,9 +141,7 @@ export default function StoriesModal({
                     key={index}
                     onClick={() => setCurrentIndex(index)}
                     className={`w-8 h-1 rounded-full transition-colors ${
-                      index === currentIndex
-                        ? 'bg-orange-500'
-                        : 'bg-white/50 hover:bg-white/75'
+                      index === currentIndex ? "bg-orange-500" : "bg-white/50 hover:bg-white/75"
                     }`}
                   />
                 ))}

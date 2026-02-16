@@ -1,8 +1,8 @@
-import axios from 'axios';
+import axios from "axios";
 
-const SCRAPFLY_API_KEY = process.env.SCRAPFLY_API_KEY || '';
-const SCRAPFLY_API_URL = 'https://api.scrapfly.io/scrape';
-const INSTAGRAM_APP_ID = '936619743392459';
+const SCRAPFLY_API_KEY = process.env.SCRAPFLY_API_KEY || "";
+const SCRAPFLY_API_URL = "https://api.scrapfly.io/scrape";
+const INSTAGRAM_APP_ID = "936619743392459";
 
 export interface InstagramProfilePic {
   username: string;
@@ -29,10 +29,10 @@ export class ScrapFlyService {
 
       // Build ScrapFly URL
       const url = new URL(SCRAPFLY_API_URL);
-      url.searchParams.append('key', this.apiKey);
-      url.searchParams.append('url', instagramUrl);
-      url.searchParams.append('asp', 'true');
-      url.searchParams.append('country', 'gb');
+      url.searchParams.append("key", this.apiKey);
+      url.searchParams.append("url", instagramUrl);
+      url.searchParams.append("asp", "true");
+      url.searchParams.append("country", "gb");
 
       const response = await axios.get(url.toString());
       const scrapflyResponse: any = response.data;
@@ -48,8 +48,8 @@ export class ScrapFlyService {
 
       return {
         username: user.username || username,
-        fullName: user.full_name || '',
-        profilePicUrl: user.profile_pic_url_hd || user.profile_pic_url || '',
+        fullName: user.full_name || "",
+        profilePicUrl: user.profile_pic_url_hd || user.profile_pic_url || "",
       };
     } catch (error: any) {
       console.error(`❌ Error fetching profile pic for ${username}:`, error.message);
@@ -76,18 +76,16 @@ export class ScrapFlyService {
       const instagramUrl = `https://www.instagram.com/p/${shortcode}/`;
 
       const url = new URL(SCRAPFLY_API_URL);
-      url.searchParams.append('key', this.apiKey);
-      url.searchParams.append('url', instagramUrl);
-      url.searchParams.append('asp', 'true');
-      url.searchParams.append('country', 'gb');
+      url.searchParams.append("key", this.apiKey);
+      url.searchParams.append("url", instagramUrl);
+      url.searchParams.append("asp", "true");
+      url.searchParams.append("country", "gb");
 
       const response = await axios.get(url.toString());
       const htmlContent = response.data.result.content;
 
       // Extract thumbnail from Open Graph meta tags
-      const ogImageMatch = htmlContent.match(
-        /<meta property="og:image" content="([^"]+)"/
-      );
+      const ogImageMatch = htmlContent.match(/<meta property="og:image" content="([^"]+)"/);
 
       if (ogImageMatch) {
         return ogImageMatch[1];
@@ -107,10 +105,10 @@ export class ScrapFlyService {
   async downloadImage(imageUrl: string, savePath: string): Promise<boolean> {
     try {
       const response = await axios.get(imageUrl, {
-        responseType: 'arraybuffer',
+        responseType: "arraybuffer",
       });
 
-      const fs = await import('fs');
+      const fs = await import("fs");
       fs.writeFileSync(savePath, response.data);
 
       console.log(`✅ Downloaded image to ${savePath}`);

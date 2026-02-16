@@ -1,10 +1,10 @@
-import { GoogleSheetsService } from '../services/google-sheets';
-import { ScrapFlyService } from '../services/scrapfly';
-import { getClient } from '../config/clients';
-import * as path from 'path';
-import * as fs from 'fs';
+import { GoogleSheetsService } from "../services/google-sheets";
+import { ScrapFlyService } from "../services/scrapfly";
+import { getClient } from "../config/clients";
+import * as path from "path";
+import * as fs from "fs";
 
-const clientSlug = process.argv[2] || 'keystone-cosmetics';
+const clientSlug = process.argv[2] || "keystone-cosmetics";
 
 async function main() {
   console.log(`🚀 Scraping post thumbnails for ${clientSlug}\n`);
@@ -19,7 +19,7 @@ async function main() {
   const scrapflyService = new ScrapFlyService();
 
   // Ensure output directory exists
-  const outputDir = path.join(process.cwd(), 'public', 'post-thumbnails');
+  const outputDir = path.join(process.cwd(), "public", "post-thumbnails");
   if (!fs.existsSync(outputDir)) {
     fs.mkdirSync(outputDir, { recursive: true });
   }
@@ -30,7 +30,7 @@ async function main() {
   // Collect all unique post URLs
   const postUrls = new Set<string>();
   influencers.forEach((inf) => {
-    if (inf.postLive && inf.postLive.includes('instagram.com')) {
+    if (inf.postLive && inf.postLive.includes("instagram.com")) {
       postUrls.add(inf.postLive);
     }
   });

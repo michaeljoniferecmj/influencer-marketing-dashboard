@@ -1,11 +1,11 @@
-import 'dotenv/config';
-import { GoogleSheetsService } from '../services/google-sheets';
-import { ScrapFlyService } from '../services/scrapfly';
-import { getClient } from '../config/clients';
-import * as path from 'path';
-import * as fs from 'fs';
+import "dotenv/config";
+import { GoogleSheetsService } from "../services/google-sheets";
+import { ScrapFlyService } from "../services/scrapfly";
+import { getClient } from "../config/clients";
+import * as path from "path";
+import * as fs from "fs";
 
-const clientSlug = process.argv[2] || 'keystone-cosmetics';
+const clientSlug = process.argv[2] || "keystone-cosmetics";
 const targetUsername = process.argv[3]; // Optional: specific username to scrape
 
 async function main() {
@@ -21,7 +21,7 @@ async function main() {
   const scrapflyService = new ScrapFlyService();
 
   // Ensure output directory exists
-  const outputDir = path.join(process.cwd(), 'public', 'profile-pics');
+  const outputDir = path.join(process.cwd(), "public", "profile-pics");
   if (!fs.existsSync(outputDir)) {
     fs.mkdirSync(outputDir, { recursive: true });
   }
@@ -32,21 +32,23 @@ async function main() {
 
   if (targetUsername) {
     console.log(`🎯 Targeting specific influencer: @${targetUsername}`);
-    // If a specific user is requested, we ignore whether the file exists or not, 
+    // If a specific user is requested, we ignore whether the file exists or not,
     // effectively forcing a re-scrape/check for that user if they exist in the sheet.
     // Or strictly filter the list to just that user.
-    influencers = influencers.filter(inf => inf.username.toLowerCase() === targetUsername.toLowerCase());
+    influencers = influencers.filter(
+      (inf) => inf.username.toLowerCase() === targetUsername.toLowerCase()
+    );
 
     if (influencers.length === 0) {
       console.error(`❌ User @${targetUsername} not found in the Google Sheet for ${client.name}`);
-      // Optional: Allow scraping even if not in sheet? 
+      // Optional: Allow scraping even if not in sheet?
       // For now, let's strictly require them to be in the sheet to ensure consistency.
       process.exit(1);
     }
   }
 
   // Check which ones don't have profile pictures
-  const missingProfilePics = influencers.filter(influencer => {
+  const missingProfilePics = influencers.filter((influencer) => {
     // If targeting a specific user, we always process them (force update)
     if (targetUsername) return true;
 
@@ -60,8 +62,8 @@ async function main() {
   }
 
   console.log(`📸 Found ${missingProfilePics.length} influencers missing profile pictures:`);
-  missingProfilePics.forEach(inf => console.log(`   - @${inf.username}`));
-  console.log('');
+  missingProfilePics.forEach((inf) => console.log(`   - @${inf.username}`));
+  console.log("");
 
   let successCount = 0;
   let failCount = 0;
@@ -83,10 +85,7 @@ async function main() {
       const filename = `${username}.jpg`;
       const savePath = path.join(outputDir, filename);
 
-      const downloaded = await scrapflyService.downloadImage(
-        profileData.profilePicUrl,
-        savePath
-      );
+      const downloaded = await scrapflyService.downloadImage(profileData.profilePicUrl, savePath);
 
       if (downloaded) {
         successCount++;

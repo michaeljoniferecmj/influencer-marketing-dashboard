@@ -1,16 +1,17 @@
-import axios from 'axios';
-import * as fs from 'fs';
-import * as path from 'path';
-import * as dns from 'dns';
-import { GoogleSheetsService } from '../services/google-sheets';
-import { getClient } from '../config/clients';
+import axios from "axios";
+import * as fs from "fs";
+import * as path from "path";
+import * as dns from "dns";
+import { GoogleSheetsService } from "../services/google-sheets";
+import { getClient } from "../config/clients";
 
 // ScrapFly works most reliably over IPv4. Force DNS resolution accordingly to avoid ENOTFOUND errors.
-dns.setDefaultResultOrder('ipv4first');
+dns.setDefaultResultOrder("ipv4first");
 
-const SCRAPFLY_API_KEY = process.env.SCRAPFLY_API_KEY || 'scp-live-eb5e612e9593458a9a9fa3500f1d4c43';
-const SCRAPFLY_API_URL = 'https://api.scrapfly.io/scrape';
-const INSTAGRAM_APP_ID = '936619743392459';
+const SCRAPFLY_API_KEY =
+  process.env.SCRAPFLY_API_KEY || "scp-live-eb5e612e9593458a9a9fa3500f1d4c43";
+const SCRAPFLY_API_URL = "https://api.scrapfly.io/scrape";
+const INSTAGRAM_APP_ID = "936619743392459";
 
 // Configure axios to use IPv4
 const httpClient = axios.create({
@@ -61,11 +62,11 @@ async function scrapePost(postUrl: string, username: string): Promise<PostData |
     const instagramUrl = `https://www.instagram.com/p/${shortcode}/`;
 
     const url = new URL(SCRAPFLY_API_URL);
-    url.searchParams.append('key', SCRAPFLY_API_KEY);
-    url.searchParams.append('url', instagramUrl);
-    url.searchParams.append('render_js', 'true');
-    url.searchParams.append('asp', 'true');
-    url.searchParams.append('country', 'gb');
+    url.searchParams.append("key", SCRAPFLY_API_KEY);
+    url.searchParams.append("url", instagramUrl);
+    url.searchParams.append("render_js", "true");
+    url.searchParams.append("asp", "true");
+    url.searchParams.append("country", "gb");
 
     const response = await httpClient.get(url.toString());
     const scrapflyResponse: any = response.data;
@@ -97,9 +98,9 @@ async function scrapePost(postUrl: string, username: string): Promise<PostData |
         likesCount: parseInt(likeMatch[1]) || 0,
         commentsCount: parseInt(commentMatch[1]) || 0,
         imageUrl: imageMatch[0],
-        localImagePath: '',
+        localImagePath: "",
         timestamp: Date.now(),
-        isVideo: postUrl.includes('/reel/'),
+        isVideo: postUrl.includes("/reel/"),
       };
       return postData;
     }
@@ -121,12 +122,12 @@ async function scrapePost(postUrl: string, username: string): Promise<PostData |
 async function downloadImage(imageUrl: string, shortcode: string): Promise<string> {
   try {
     const response = await httpClient.get(imageUrl, {
-      responseType: 'arraybuffer',
+      responseType: "arraybuffer",
     });
 
-    const extension = imageUrl.includes('.jpg') ? 'jpg' : 'png';
+    const extension = imageUrl.includes(".jpg") ? "jpg" : "png";
     const filename = `${shortcode}.${extension}`;
-    const filepath = path.join(process.cwd(), 'public', 'post-thumbnails', filename);
+    const filepath = path.join(process.cwd(), "public", "post-thumbnails", filename);
 
     fs.writeFileSync(filepath, response.data);
     console.log(`✅ Downloaded image: ${filename}`);
@@ -134,7 +135,7 @@ async function downloadImage(imageUrl: string, shortcode: string): Promise<strin
     return `/post-thumbnails/${filename}`;
   } catch (error: any) {
     console.error(`❌ Error downloading image for ${shortcode}:`, error.message);
-    return '';
+    return "";
   }
 }
 
@@ -142,7 +143,7 @@ async function downloadImage(imageUrl: string, shortcode: string): Promise<strin
  * Main scraping function
  */
 async function main() {
-  const clientSlug = process.argv[2] || 'keystone-cosmetics';
+  const clientSlug = process.argv[2] || "keystone-cosmetics";
   const client = getClient(clientSlug);
 
   if (!client) {
@@ -166,7 +167,7 @@ async function main() {
 
     // Column A has Instagram profile URL
     const profileUrl = row[0];
-    if (!profileUrl || !profileUrl.includes('instagram.com')) continue;
+    if (!profileUrl || !profileUrl.includes("instagram.com")) continue;
 
     // Extract username
     const usernameMatch = profileUrl.match(/instagram\.com\/([^\/\?]+)/);
@@ -175,7 +176,7 @@ async function main() {
 
     // Column E has post URL
     const postUrl = row[4]; // Column E (0-indexed = 4)
-    if (!postUrl || !postUrl.includes('instagram.com')) continue;
+    if (!postUrl || !postUrl.includes("instagram.com")) continue;
 
     console.log(`\n📊 Processing: ${username} - ${postUrl}`);
 
@@ -198,11 +199,11 @@ async function main() {
     console.log(`✅ Successfully scraped post from ${username} (${scrapedCount} total)`);
 
     // Rate limiting
-    await new Promise(resolve => setTimeout(resolve, 2000));
+    await new Promise((resolve) => setTimeout(resolve, 2000));
   }
 
   // Save all posts to JSON
-  const outputPath = path.join(process.cwd(), 'public', 'post-thumbnails', 'posts.json');
+  const outputPath = path.join(process.cwd(), "public", "post-thumbnails", "posts.json");
   fs.writeFileSync(outputPath, JSON.stringify(posts, null, 2));
 
   console.log(`\n✅ Scraping complete!`);

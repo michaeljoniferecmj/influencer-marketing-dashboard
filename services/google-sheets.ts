@@ -1,9 +1,9 @@
-import { google } from 'googleapis';
-import * as fs from 'fs';
-import * as path from 'path';
-import { ClientConfig, DashboardMetrics, Influencer } from '../types/client';
+import { google } from "googleapis";
+import * as fs from "fs";
+import * as path from "path";
+import { ClientConfig, DashboardMetrics, Influencer } from "../types/client";
 
-const CREDENTIALS_PATH = path.join(process.cwd(), 'google-credentials.json');
+const CREDENTIALS_PATH = path.join(process.cwd(), "google-credentials.json");
 
 export class GoogleSheetsService {
   private sheets: any;
@@ -16,23 +16,25 @@ export class GoogleSheetsService {
       credentials = JSON.parse(process.env.GOOGLE_APPLICATION_CREDENTIALS_JSON);
     } else if (fs.existsSync(CREDENTIALS_PATH)) {
       // Fall back to file (for local development)
-      credentials = JSON.parse(fs.readFileSync(CREDENTIALS_PATH, 'utf-8'));
+      credentials = JSON.parse(fs.readFileSync(CREDENTIALS_PATH, "utf-8"));
     } else {
-      throw new Error('Google credentials not found. Set GOOGLE_APPLICATION_CREDENTIALS_JSON environment variable or add google-credentials.json file.');
+      throw new Error(
+        "Google credentials not found. Set GOOGLE_APPLICATION_CREDENTIALS_JSON environment variable or add google-credentials.json file."
+      );
     }
 
     const auth = new google.auth.GoogleAuth({
       credentials,
-      scopes: ['https://www.googleapis.com/auth/spreadsheets.readonly'],
+      scopes: ["https://www.googleapis.com/auth/spreadsheets.readonly"],
     });
 
-    this.sheets = google.sheets({ version: 'v4', auth });
+    this.sheets = google.sheets({ version: "v4", auth });
   }
 
   /**
    * Fetch all data from the sheet
    */
-  async fetchSheetData(sheetId: string, range: string = 'A:Z'): Promise<any[][]> {
+  async fetchSheetData(sheetId: string, range: string = "A:Z"): Promise<any[][]> {
     const response = await this.sheets.spreadsheets.values.get({
       spreadsheetId: sheetId,
       range,
@@ -48,7 +50,7 @@ export class GoogleSheetsService {
     // Get the first sheet if no sheet name is specified
     const sheetsResponse = await this.sheets.spreadsheets.get({
       spreadsheetId: sheetId,
-      fields: 'sheets.properties.title',
+      fields: "sheets.properties.title",
     });
 
     const firstSheetName = sheetsResponse.data.sheets[0].properties.title;
@@ -58,7 +60,7 @@ export class GoogleSheetsService {
     const response = await this.sheets.spreadsheets.get({
       spreadsheetId: sheetId,
       ranges: [range],
-      fields: 'sheets.data.rowData.values(userEnteredValue,effectiveFormat.backgroundColor)',
+      fields: "sheets.data.rowData.values(userEnteredValue,effectiveFormat.backgroundColor)",
     });
 
     return response.data.sheets[0].data[0].rowData || [];
@@ -94,7 +96,10 @@ export class GoogleSheetsService {
   /**
    * Batch fetch multiple cell values in a single API call
    */
-  private async batchFetchCellValues(sheetId: string, cellRefs: (string | undefined)[]): Promise<number[]> {
+  private async batchFetchCellValues(
+    sheetId: string,
+    cellRefs: (string | undefined)[]
+  ): Promise<number[]> {
     // Filter out undefined cell refs and keep track of their original indices
     const validRefs: string[] = [];
     const indexMap: number[] = [];
@@ -128,7 +133,7 @@ export class GoogleSheetsService {
 
       return results;
     } catch (error) {
-      console.error('Error in batch fetch:', error);
+      console.error("Error in batch fetch:", error);
       return cellRefs.map(() => 0);
     }
   }
@@ -237,7 +242,7 @@ export class GoogleSheetsService {
 
     // Process each sheet sequentially (could be parallelized)
     for (const sheetName of targetSheets) {
-      const range = sheetName ? `'${sheetName}'!A:Z` : 'A:Z';
+      const range = sheetName ? `'${sheetName}'!A:Z` : "A:Z";
 
       try {
         // Fetch both values and formatting data
@@ -260,12 +265,16 @@ export class GoogleSheetsService {
   /**
    * Helper to process raw rows into Influencer objects
    */
-  private processInfluencerRows(rows: any[][], formattedRows: any, config: ClientConfig): Influencer[] {
+  private processInfluencerRows(
+    rows: any[][],
+    formattedRows: any,
+    config: ClientConfig
+  ): Influencer[] {
     const influencers: Influencer[] = [];
     let lastUsername: string | null = null;
     let lastFollowers: number = 0;
-    let lastCountries: string = '';
-    let lastCountry: string = '';
+    let lastCountries: string = "";
+    let lastCountry: string = "";
 
     // Skip header row
     for (let i = 1; i < rows.length; i++) {
@@ -289,25 +298,29 @@ export class GoogleSheetsService {
 
       // Skip rows that look like totals/summary rows
       // Check account column first
-      if (accountCol && typeof accountCol === 'string') {
+      if (accountCol && typeof accountCol === "string") {
         const lowerAccountCol = accountCol.toLowerCase();
-        if (lowerAccountCol.includes('total') ||
-          lowerAccountCol.includes('sum') ||
-          lowerAccountCol.includes('average') ||
-          lowerAccountCol.includes('audience')) {
+        if (
+          lowerAccountCol.includes("total") ||
+          lowerAccountCol.includes("sum") ||
+          lowerAccountCol.includes("average") ||
+          lowerAccountCol.includes("audience")
+        ) {
           continue;
         }
       }
 
       // Also check first few columns for totals/summary keywords (handles cases where account column is empty)
       const isTotalsRow = row.slice(0, 10).some((cell: any) => {
-        if (cell && typeof cell === 'string') {
+        if (cell && typeof cell === "string") {
           const lowerCell = cell.toLowerCase();
-          return lowerCell.includes('total') ||
-            lowerCell.includes('grand total') ||
-            lowerCell.includes('sum') ||
-            lowerCell.includes('campaign total') ||
-            lowerCell === 'totals';
+          return (
+            lowerCell.includes("total") ||
+            lowerCell.includes("grand total") ||
+            lowerCell.includes("sum") ||
+            lowerCell.includes("campaign total") ||
+            lowerCell === "totals"
+          );
         }
         return false;
       });
@@ -318,8 +331,8 @@ export class GoogleSheetsService {
         continue;
       }
 
-      const isInstagram = accountCol?.includes('instagram.com');
-      const isTikTok = accountCol?.includes('tiktok.com');
+      const isInstagram = accountCol?.includes("instagram.com");
+      const isTikTok = accountCol?.includes("tiktok.com");
 
       let username: string | null = null;
 
@@ -328,12 +341,12 @@ export class GoogleSheetsService {
         if (isInstagram) {
           const usernameMatch = accountCol.match(/instagram\.com\/([a-zA-Z0-9_.]+)/);
           if (usernameMatch) {
-            username = usernameMatch[1].replace(/\/$/, '');
+            username = usernameMatch[1].replace(/\/$/, "");
           }
         } else if (isTikTok) {
           const usernameMatch = accountCol.match(/tiktok\.com\/@([a-zA-Z0-9_.]+)/);
           if (usernameMatch) {
-            username = usernameMatch[1].replace(/\/$/, '');
+            username = usernameMatch[1].replace(/\/$/, "");
           }
         }
       }
@@ -350,11 +363,13 @@ export class GoogleSheetsService {
       const totalStoryViews = this.parseNumber(row[cols.totalStoryViews ?? 13]);
 
       // Extract countries and country for geo-filtering (if columns are configured)
-      let countries = cols.countries !== undefined ? (row[cols.countries] || '').toString().trim() : '';
-      let country = cols.country !== undefined ? (row[cols.country] || '').toString().trim() : '';
+      let countries =
+        cols.countries !== undefined ? (row[cols.countries] || "").toString().trim() : "";
+      let country = cols.country !== undefined ? (row[cols.country] || "").toString().trim() : "";
 
       // Determine if this row has actionable data
-      const hasLivePost = postLive && (postLive.includes('instagram.com') || postLive.includes('tiktok.com'));
+      const hasLivePost =
+        postLive && (postLive.includes("instagram.com") || postLive.includes("tiktok.com"));
       const hasStories = stories > 0;
 
       // If no username on this row, carry forward the last one if there is actionable data
@@ -386,7 +401,7 @@ export class GoogleSheetsService {
         followers,
         stories,
         storyViews,
-        postLive: postLive || '',
+        postLive: postLive || "",
         postLikes,
         postComments,
         totalEngagements,
@@ -406,7 +421,7 @@ export class GoogleSheetsService {
   private columnToIndex(column: string): number {
     let index = 0;
     for (let i = 0; i < column.length; i++) {
-      index = index * 26 + (column.charCodeAt(i) - 'A'.charCodeAt(0) + 1);
+      index = index * 26 + (column.charCodeAt(i) - "A".charCodeAt(0) + 1);
     }
     return index - 1;
   }
@@ -430,7 +445,7 @@ export class GoogleSheetsService {
     let sum = 0;
     let count = 0;
 
-    rows.forEach(row => {
+    rows.forEach((row) => {
       const value = this.parseNumber(row[index]);
       if (value > 0) {
         sum += value;
@@ -445,10 +460,10 @@ export class GoogleSheetsService {
    * Parse number from cell (handles strings, percentages, etc.)
    */
   private parseNumber(value: any): number {
-    if (typeof value === 'number') return value;
-    if (typeof value === 'string') {
+    if (typeof value === "number") return value;
+    if (typeof value === "string") {
       // Remove commas, percentage signs, currency symbols
-      const cleaned = value.replace(/[,%$£€]/g, '');
+      const cleaned = value.replace(/[,%$£€]/g, "");
       const parsed = parseFloat(cleaned);
       return isNaN(parsed) ? 0 : parsed;
     }

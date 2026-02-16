@@ -1,18 +1,13 @@
 {
-    "extends": "../tsconfig.json",
-    "compilerOptions": {
-        "module": "commonjs",
-        "moduleResolution": "node",
-        "baseUrl": "..",
-        "paths": {
-            "@/*": [
-                "./*"
-            ]
-        },
-        "noImplicitAny": false
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "module": "commonjs",
+    "moduleResolution": "node",
+    "baseUrl": "..",
+    "paths": {
+      "@/*": ["./*"]
     },
-    "include": [
-        "**/*",
-        "../**/*"
-    ]
+    "noImplicitAny": false
+  },
+  "include": ["**/*", "../**/*"]
 }

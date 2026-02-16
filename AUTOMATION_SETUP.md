@@ -5,16 +5,19 @@ This guide explains how to configure and use the automated scheduling features f
 ## Features
 
 ### 1. Monthly Reports
+
 - Automatically generate PDF reports on a scheduled basis
 - Email reports to specified recipients
 - Customizable schedule using cron expressions
 
 ### 2. Data Refresh
+
 - **Weekly Refresh**: Automatically update data from Google Sheets
 - **Daily Refresh**: Update data every day
 - Email notifications when significant changes are detected
 
 ### 3. Monthly Snapshots
+
 - Automatically save monthly data snapshots
 - Captures data on the last day of each month
 - Enables historical reporting and trend analysis
@@ -48,12 +51,14 @@ If using Gmail, you'll need to create an App Password:
 For other providers, use their SMTP settings:
 
 **Outlook/Office 365:**
+
 ```
 SMTP_HOST=smtp-mail.outlook.com
 SMTP_PORT=587
 ```
 
 **SendGrid:**
+
 ```
 SMTP_HOST=smtp.sendgrid.net
 SMTP_PORT=587
@@ -120,16 +125,17 @@ Cron format: `minute hour day-of-month month day-of-week`
 
 Common examples:
 
-| Expression | Description |
-|------------|-------------|
-| `0 9 1 * *` | 9:00 AM on the 1st of every month |
-| `0 8 * * 1` | 8:00 AM every Monday |
-| `0 6 * * *` | 6:00 AM every day |
-| `0 23 28-31 * *` | 11:00 PM on last 4 days of month |
-| `*/30 * * * *` | Every 30 minutes |
-| `0 0,12 * * *` | 12:00 AM and 12:00 PM every day |
+| Expression       | Description                       |
+| ---------------- | --------------------------------- |
+| `0 9 1 * *`      | 9:00 AM on the 1st of every month |
+| `0 8 * * 1`      | 8:00 AM every Monday              |
+| `0 6 * * *`      | 6:00 AM every day                 |
+| `0 23 28-31 * *` | 11:00 PM on last 4 days of month  |
+| `*/30 * * * *`   | Every 30 minutes                  |
+| `0 0,12 * * *`   | 12:00 AM and 12:00 PM every day   |
 
 Resources:
+
 - [Crontab Guru](https://crontab.guru/) - Interactive cron expression tester
 - [Cron Expression Generator](https://crontab-generator.org/)
 
@@ -140,7 +146,7 @@ Resources:
 In development mode, the scheduler needs to be manually initialized. Add to your `server.js` or startup script:
 
 ```javascript
-import { schedulerService } from './services/scheduler';
+import { schedulerService } from "./services/scheduler";
 
 // Initialize scheduler on server start
 schedulerService.initialize();
@@ -186,18 +192,23 @@ Use a service like [cron-job.org](https://cron-job.org/) or [EasyCron](https://w
 ## API Endpoints
 
 ### Generate Report
+
 ```
 POST /api/{clientSlug}/generate-report
 ```
+
 Generates a PDF report and returns it as binary data.
 
 ### Refresh Data
+
 ```
 POST /api/{clientSlug}/refresh
 ```
+
 Fetches latest data from Google Sheets.
 
 Response:
+
 ```json
 {
   "success": true,
@@ -209,24 +220,31 @@ Response:
 ```
 
 ### Create Snapshot
+
 ```
 POST /api/{clientSlug}/snapshot/create
 ```
+
 Creates a snapshot of current data.
 
 ### Get Automation Config
+
 ```
 GET /api/{clientSlug}/automation
 ```
+
 Returns current automation configuration.
 
 ### Update Automation Config
+
 ```
 PUT /api/{clientSlug}/automation
 ```
+
 Updates automation configuration.
 
 Body:
+
 ```json
 {
   "schedules": {
@@ -255,6 +273,7 @@ In your server console, you'll see logs like:
 ### Email Notifications
 
 When data refresh detects significant changes (>20% change in key metrics), an email notification is sent with:
+
 - Number of new influencers added
 - Number of metrics updated
 - List of significant changes
@@ -264,6 +283,7 @@ When data refresh detects significant changes (>20% change in key metrics), an e
 ### Emails Not Sending
 
 1. **Check SMTP credentials**
+
    ```bash
    # Test email connection
    curl -X POST http://localhost:3000/api/test-email
@@ -292,6 +312,7 @@ When data refresh detects significant changes (>20% change in key metrics), an e
 ### Report Generation Fails
 
 1. **Check Puppeteer installation**
+
    ```bash
    npm install puppeteer
    ```
@@ -326,6 +347,7 @@ When data refresh detects significant changes (>20% change in key metrics), an e
 ## Support
 
 For issues or questions:
+
 1. Check console logs for error messages
 2. Verify all environment variables are set
 3. Test API endpoints manually using curl/Postman
