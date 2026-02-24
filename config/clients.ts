@@ -1904,7 +1904,7 @@ export const clients: Record<string, ClientConfig> = {
     },
   },
 
-  
+
   "roar-active": {
     name: " ROAR ACTIVE",
     slug: "roar-active",
@@ -1912,7 +1912,7 @@ export const clients: Record<string, ClientConfig> = {
     googleSheetId: "13akIvIl9AT5EcdiR5n4mtRVb-ux5l7xFhp3u267JC0Y",
     driveContentFolderId: "#", // TODO: Add folder ID
     discoveryUrl: "#",
-    logo: "/roar-active.jpg", // Placeholder
+    logo: "/roar-active.png", // Placeholder
     themeColor: "#3730A3", // Indigo for IHG
     currency: "AUD",
     metricColumns: {
