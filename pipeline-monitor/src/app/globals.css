@@ -1,0 +1,30 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-slate-950 text-slate-100 antialiased;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-slate-900/50 backdrop-blur-sm border border-slate-800 rounded-xl;
+  }
+  .status-dot {
+    @apply w-2.5 h-2.5 rounded-full;
+  }
+  .status-dot-success {
+    @apply bg-pipeline-success shadow-[0_0_8px_rgba(34,197,94,0.5)];
+  }
+  .status-dot-failure {
+    @apply bg-pipeline-failure shadow-[0_0_8px_rgba(239,68,68,0.5)];
+  }
+  .status-dot-running {
+    @apply bg-pipeline-running shadow-[0_0_8px_rgba(59,130,246,0.5)] animate-pulse;
+  }
+  .status-dot-queued {
+    @apply bg-pipeline-queued shadow-[0_0_8px_rgba(168,85,247,0.5)] animate-pulse-slow;
+  }
+}

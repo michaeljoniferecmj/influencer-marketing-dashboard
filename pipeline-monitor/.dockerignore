@@ -1,0 +1,15 @@
+node_modules
+.next
+.env
+.env.local
+*.db
+*.db-journal
+.git
+.gitignore
+.claude
+deploy/docker-compose*.yml
+ARCHITECTURE.md
+DEPLOY.md
+NUL
+*.md
+!README.md

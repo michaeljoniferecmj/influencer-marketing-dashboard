@@ -1853,14 +1853,14 @@ export const clients: Record<string, ClientConfig> = {
     themeColor: "#3730A3", // Indigo for IHG
     currency: "AUD",
     metricColumns: {
-      impressions: "Q", // Total Stories Reach (Column Q)
-      totalViews: "M", // Total Est. Post Views (Column N)
-      storyViews: "Q", // Total Stories Reach (Column Q)
-      postViews: "M", // Total Est. Post Views (Column N)
-      totalEngagement: "L", // Total Engagements (Column M)
-      engagementRate: "P", // Engagement Rate (Column P)
-      dataReviewed: "M", // Total Post Reach (Column R)
-      earnedMediaValue: "H", // Total EMV (Column U)
+      impressions: "O", // Total Stories Reach (Column Q)
+      totalViews: "K", // Total Est. Post Views (Column N)
+      storyViews: "O", // Total Stories Reach (Column Q)
+      postViews: "O", // Total Est. Post Views (Column N)
+      totalEngagement: "J", // Total Engagements (Column M)
+      engagementRate: "J", // Engagement Rate (Column P)
+      dataReviewed: "P", // Total Post Reach (Column R)
+      earnedMediaValue: "Q", // Total EMV (Column U)
     },
     metricCells: {
       impressions: "'DASHBOARD'!A3", // Total Audience Reach
@@ -1903,7 +1903,72 @@ export const clients: Record<string, ClientConfig> = {
       totalStoryViews: 16, // Column Q (Total Stories Reach)
     },
   },
+
+  
+  "roar-active": {
+    name: " ROAR ACTIVE",
+    slug: "roar-active",
+    password: "RoarActive2025!",
+    googleSheetId: "13akIvIl9AT5EcdiR5n4mtRVb-ux5l7xFhp3u267JC0Y",
+    driveContentFolderId: "#", // TODO: Add folder ID
+    discoveryUrl: "#",
+    logo: "/roar-active.jpg", // Placeholder
+    themeColor: "#3730A3", // Indigo for IHG
+    currency: "AUD",
+    metricColumns: {
+      impressions: "Q", // Total Stories Reach (Column Q)
+      totalViews: "M", // Total Est. Post Views (Column N)
+      storyViews: "Q", // Total Stories Reach (Column Q)
+      postViews: "M", // Total Est. Post Views (Column N)
+      totalEngagement: "L", // Total Engagements (Column M)
+      engagementRate: "P", // Engagement Rate (Column P)
+      dataReviewed: "M", // Total Post Reach (Column R)
+      earnedMediaValue: "H", // Total EMV (Column U)
+    },
+    metricCells: {
+      impressions: "'DASHBOARD'!A3", // Total Audience Reach
+      totalViews: "'DASHBOARD'!B3", // Total Views
+      storyViews: "'DASHBOARD'!C3", // Story Views
+      postViews: "'DASHBOARD'!D3", // Post Views
+      totalEngagement: "'DASHBOARD'!A5", // Total Engagements
+      engagementRate: "'DASHBOARD'!B5", // Engagement Rate
+      costPerView: "'DASHBOARD'!C5", // Cost Per View
+      costPerEngagement: "'DASHBOARD'!D5", // Cost Per Engagement
+      dataReviewed: "'DASHBOARD'!A7", // Data Reviewed
+      totalContacts: "'DASHBOARD'!B7", // Total Contacted
+      totalAgreed: "'DASHBOARD'!C7", // Total Agreed
+      earnedMediaValue: "'DASHBOARD'!H3", // Total EMV
+      emvViews: "'DASHBOARD'!F3", // EMV Views
+      emvEngagement: "'DASHBOARD'!G3", // EMV Engagement
+      competitorAudienceSize: "'DASHBOARD'!J4", // Competitor Audience
+      marketAudienceSize: "'DASHBOARD'!K4", // Market Audience
+      percentageCompetitorAudienceCoverage: "'DASHBOARD'!L4", // Percentage Competitor Audience Coverage +1
+      percentageCompetitorAudienceCoverage2: "'DASHBOARD'!M4", // Percentage Competitor Audience Coverage +3
+      percentageMarketAudienceCoverage: "'DASHBOARD'!N4", // Percentage Market Audience Coverage +1
+      percentageMarketAudienceCoverage2: "'DASHBOARD'!O4", // Percentage Market Audience Coverage +3
+
+      totalStories: "'Live Content & Engagement Tracker'!E44", // Total Stories from totals row
+    },
+    hardcodedMetrics: {
+      // totalStories calculated dynamically from influencer data
+    },
+    influencerSheet: "Live Content & Engagement Tracker",
+    influencerColumns: {
+      account: 1, // Column C (Account)
+      followers: 2, // Column D (Followers)
+      stories: 3, // Column E (Stories)
+      storyViews: 4, // Column F (Stories Views)
+      postLive: 5, // Column H (Post Live)
+      postLikes: 6, // Column I (Likes)
+      postComments: 7, // Column J (Comments)
+      totalEngagements: 9, // Column M (Engagements)
+      postViews: 10, // Column N (Est. Post Views)
+      totalStoryViews: 12, // Column Q (Total Stories Reach)
+    },
+  },
 };
+
+
 
 export function getClient(slug: string): ClientConfig | null {
   return clients[slug] || null;
