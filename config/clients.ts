@@ -1966,6 +1966,134 @@ export const clients: Record<string, ClientConfig> = {
       totalStoryViews: 12, // Column Q (Total Stories Reach)
     },
   },
+
+
+
+  "rocomamas": {
+    name: " Rocomamas",
+    slug: "rocomamas",
+    password: "Rocomamas2025!",
+    googleSheetId: "1WDjzDhEcCfkORmvDLYl4lzy4onkILKl2PiylAlyyhcA",
+    driveContentFolderId: "#", // TODO: Add folder ID
+    discoveryUrl: "#",
+    logo: "/rocomamas-logo.jpg", // Placeholder
+    themeColor: "#3730A3", // Indigo for IHG
+    currency: "AUD",
+    metricColumns: {
+      impressions: "P", // Total Stories Reach (Column Q)
+      totalViews: "L", // Total Est. Post Views (Column N)
+      storyViews: "P", // Total Stories Reach (Column Q)
+      postViews: "L", // Total Est. Post Views (Column N)
+      totalEngagement: "K", // Total Engagements (Column M)
+      engagementRate: "K", // Engagement Rate (Column P)
+      dataReviewed: "Q", // Total Post Reach (Column R)
+      earnedMediaValue: "T", // Total EMV (Column U)
+    },
+    metricCells: {
+      impressions: "'DASHBOARD'!A3", // Total Audience Reach
+      totalViews: "'DASHBOARD'!B3", // Total Views
+      storyViews: "'DASHBOARD'!C3", // Story Views
+      postViews: "'DASHBOARD'!D3", // Post Views
+      totalEngagement: "'DASHBOARD'!A5", // Total Engagements
+      engagementRate: "'DASHBOARD'!B5", // Engagement Rate
+      costPerView: "'DASHBOARD'!C5", // Cost Per View
+      costPerEngagement: "'DASHBOARD'!D5", // Cost Per Engagement
+      dataReviewed: "'DASHBOARD'!A7", // Data Reviewed
+      totalContacts: "'DASHBOARD'!B7", // Total Contacted
+      totalAgreed: "'DASHBOARD'!C7", // Total Agreed
+      earnedMediaValue: "'DASHBOARD'!H3", // Total EMV
+      emvViews: "'DASHBOARD'!F3", // EMV Views
+      emvEngagement: "'DASHBOARD'!G3", // EMV Engagement
+      competitorAudienceSize: "'DASHBOARD'!J4", // Competitor Audience
+      marketAudienceSize: "'DASHBOARD'!K4", // Market Audience
+      percentageCompetitorAudienceCoverage: "'DASHBOARD'!L4", // Percentage Competitor Audience Coverage +1
+      percentageCompetitorAudienceCoverage2: "'DASHBOARD'!M4", // Percentage Competitor Audience Coverage +3
+      percentageMarketAudienceCoverage: "'DASHBOARD'!N4", // Percentage Market Audience Coverage +1
+      percentageMarketAudienceCoverage2: "'DASHBOARD'!O4", // Percentage Market Audience Coverage +3
+
+      totalStories: "'Live Content & Engagement Tracker'!E44", // Total Stories from totals row
+    },
+    hardcodedMetrics: {
+      // totalStories calculated dynamically from influencer data
+    },
+    influencerSheet: "Live Content & Engagement Tracker",
+    influencerColumns: {
+      account: 1, // Column C (Account)
+      followers: 2, // Column D (Followers)
+      stories: 3, // Column E (Stories)
+      storyViews: 4, // Column F (Stories Views)
+      postLive: 6, // Column H (Post Live)
+      postLikes: 7, // Column I (Likes)
+      postComments: 8, // Column J (Comments)
+      totalEngagements: 10, // Column M (Engagements)
+      postViews: 11, // Column N (Est. Post Views)
+      totalStoryViews: 15, // Column Q (Total Stories Reach)
+    },
+  },
+
+
+
+  "trinity-hill": {
+    name: " Trinity Hill",
+    slug: "trinity-hill",
+    password: "TrinityHill2025!",
+    googleSheetId: "1kD99qJZZV-KJ3pDlPKAoLXqxWLN2D54-s87qOmwsO70",
+    driveContentFolderId: "#", // TODO: Add folder ID
+    discoveryUrl: "#",
+    logo: "/trinity-hill.jpg", // Placeholder
+    themeColor: "#3730A3", // Indigo for IHG
+    currency: "AUD",
+    metricColumns: {
+      impressions: "O", // Total Stories Reach (Column Q)
+      totalViews: "K", // Total Est. Post Views (Column N)
+      storyViews: "O", // Total Stories Reach (Column Q)
+      postViews: "K", // Total Est. Post Views (Column N)
+      totalEngagement: "J", // Total Engagements (Column M)
+      engagementRate: "J", // Engagement Rate (Column P)
+      dataReviewed: "P", // Total Post Reach (Column R)
+      earnedMediaValue: "T", // Total EMV (Column U)
+    },
+    metricCells: {
+      impressions: "'DASHBOARD'!A3", // Total Audience Reach
+      totalViews: "'DASHBOARD'!B3", // Total Views
+      storyViews: "'DASHBOARD'!C3", // Story Views
+      postViews: "'DASHBOARD'!D3", // Post Views
+      totalEngagement: "'DASHBOARD'!A5", // Total Engagements
+      engagementRate: "'DASHBOARD'!B5", // Engagement Rate
+      costPerView: "'DASHBOARD'!C5", // Cost Per View
+      costPerEngagement: "'DASHBOARD'!D5", // Cost Per Engagement
+      dataReviewed: "'DASHBOARD'!A7", // Data Reviewed
+      totalContacts: "'DASHBOARD'!B7", // Total Contacted
+      totalAgreed: "'DASHBOARD'!C7", // Total Agreed
+      earnedMediaValue: "'DASHBOARD'!H3", // Total EMV
+      emvViews: "'DASHBOARD'!F3", // EMV Views
+      emvEngagement: "'DASHBOARD'!G3", // EMV Engagement
+      competitorAudienceSize: "'DASHBOARD'!J4", // Competitor Audience
+      marketAudienceSize: "'DASHBOARD'!K4", // Market Audience
+      percentageCompetitorAudienceCoverage: "'DASHBOARD'!L4", // Percentage Competitor Audience Coverage +1
+      percentageCompetitorAudienceCoverage2: "'DASHBOARD'!M4", // Percentage Competitor Audience Coverage +3
+      percentageMarketAudienceCoverage: "'DASHBOARD'!N4", // Percentage Market Audience Coverage +1
+      percentageMarketAudienceCoverage2: "'DASHBOARD'!O4", // Percentage Market Audience Coverage +3
+
+      totalStories: "'Live Content & Engagement Tracker'!E44", // Total Stories from totals row
+    },
+    hardcodedMetrics: {
+      // totalStories calculated dynamically from influencer data
+    },
+    influencerSheet: "Live Content & Engagement Tracker",
+    influencerColumns: {
+      account: 0, // Column C (Account)
+      followers: 1, // Column D (Followers)
+      stories: 2, // Column E (Stories)
+      storyViews: 3, // Column F (Stories Views)
+      postLive: 5, // Column H (Post Live)
+      postLikes: 6, // Column I (Likes)
+      postComments: 7, // Column J (Comments)
+      totalEngagements: 9, // Column M (Engagements)
+      postViews: 10, // Column N (Est. Post Views)
+      totalStoryViews: 14, // Column Q (Total Stories Reach)
+    },
+  },
 };
 
 
